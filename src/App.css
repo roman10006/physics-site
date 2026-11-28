@@ -3584,3 +3584,626 @@ body {
     width: 100%;
   }
 }
+/* ============================================
+   УВЕЛИЧЕННЫЕ КНОПКИ + НОВЫЕ ЭФФЕКТЫ
+   ============================================ */
+
+/* Увеличиваем базовые кнопки */
+.btn {
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-small {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+.btn-large {
+  padding: 18px 36px;
+  font-size: 1.1rem;
+  border-radius: 16px;
+}
+
+/* Ripple-эффект при клике */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s, opacity 0.6s;
+  opacity: 0;
+}
+
+.btn:active::after {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Улучшенная основная кнопка с градиентом и свечением */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+  background-size: 200% 200%;
+  color: white;
+  box-shadow: 
+    0 4px 20px rgba(255, 20, 147, 0.3),
+    0 0 0 0 rgba(255, 20, 147, 0.4);
+  animation: gradientMove 4s ease infinite;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 
+    0 8px 30px rgba(255, 20, 147, 0.5),
+    0 0 40px rgba(255, 105, 180, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(1.01);
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Ghost-кнопка с анимированной рамкой */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-strong);
+  position: relative;
+}
+
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.btn-ghost:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   АНИМИРОВАННЫЕ РАЗДЕЛИТЕЛИ
+   ============================================ */
+.animated-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 40px 0;
+  color: var(--text-muted);
+}
+
+.animated-divider::before,
+.animated-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--accent-pink), 
+    var(--accent-purple), 
+    transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animated-divider-icon {
+  font-size: 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   ПЛАВАЮЩИЕ ДЕКОРАТИВНЫЕ ФИГУРЫ
+   ============================================ */
+.floating-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.15;
+  animation: floatShape 20s ease-in-out infinite;
+}
+
+.floating-shape:nth-child(1) {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-pink);
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-shape:nth-child(2) {
+  width: 250px;
+  height: 250px;
+  background: var(--accent-purple);
+  top: 60%;
+  right: 10%;
+  animation-delay: -5s;
+}
+
+.floating-shape:nth-child(3) {
+  width: 200px;
+  height: 200px;
+  background: var(--accent-blue);
+  bottom: 10%;
+  left: 40%;
+  animation-delay: -10s;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -50px) scale(1.1); }
+  50% { transform: translate(-30px, 30px) scale(0.9); }
+  75% { transform: translate(30px, 50px) scale(1.05); }
+}
+
+/* ============================================
+   GLASSMORPHISM-КАРТОЧКИ
+   ============================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 32px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  transition: left 0.6s;
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 105, 180, 0.3);
+  box-shadow: 
+    0 20px 60px rgba(255, 20, 147, 0.15),
+    0 0 40px rgba(255, 105, 180, 0.1);
+}
+
+/* ============================================
+   3D-НАКЛОН КАРТОЧЕК
+   ============================================ */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-10px);
+}
+
+/* ============================================
+   ПУЛЬСИРУЮЩИЕ ИНДИКАТОРЫ
+   ============================================ */
+.pulse-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 105, 180, 0.1);
+  border: 1px solid rgba(255, 105, 180, 0.3);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: var(--accent-pink);
+  font-weight: 600;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-pink);
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ============================================
+   АНИМИРОВАННЫЕ БЕЙДЖИ
+   ============================================ */
+.animated-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ============================================
+   УЛУЧШЕННЫЕ КАРТОЧКИ НОВОСТЕЙ
+   ============================================ */
+.news-card {
+  position: relative;
+}
+
+.news-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, 
+    var(--accent-blue), 
+    var(--accent-purple), 
+    var(--accent-pink));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.news-card:hover::after {
+  opacity: 1;
+}
+
+/* ============================================
+   АНИМИРОВАННЫЕ ИКОНКИ
+   ============================================ */
+.icon-bounce {
+  display: inline-block;
+  animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.icon-rotate {
+  display: inline-block;
+  animation: iconRotate 8s linear infinite;
+}
+
+@keyframes iconRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.icon-pulse {
+  display: inline-block;
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* ============================================
+   СВЕЧЕНИЕ ДЛЯ ВАЖНЫХ ЭЛЕМЕНТОВ
+   ============================================ */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+  border-radius: inherit;
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+
+.glow-effect:hover::before {
+  opacity: 0.6;
+}
+
+/* ============================================
+   АНИМИРОВАННЫЙ ФОН HERO
+   ============================================ */
+.hero-animated-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-animated-bg::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle at 20% 50%, 
+    rgba(255, 20, 147, 0.1) 0%, 
+    transparent 50%),
+    radial-gradient(circle at 80% 80%, 
+    rgba(255, 105, 180, 0.1) 0%, 
+    transparent 50%),
+    radial-gradient(circle at 40% 20%, 
+    rgba(255, 182, 193, 0.1) 0%, 
+    transparent 50%);
+  animation: heroBgMove 20s ease-in-out infinite;
+}
+
+@keyframes heroBgMove {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-5%, -5%) rotate(180deg); }
+}
+
+/* ============================================
+   УЛУЧШЕННАЯ ШАПКА
+   ============================================ */
+.header {
+  box-shadow: 0 4px 30px rgba(255, 20, 147, 0.1);
+}
+
+/* ============================================
+   АНИМИРОВАННЫЙ ЛОГОТИП
+   ============================================ */
+.logo-icon {
+  animation: logoSpin 10s linear infinite, logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8)); }
+}
+
+/* ============================================
+   УЛУЧШЕННЫЕ МОДАЛКИ
+   ============================================ */
+.modal-content {
+  box-shadow: 
+    0 20px 80px rgba(255, 20, 147, 0.3),
+    0 0 60px rgba(255, 105, 180, 0.2);
+  border: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+/* ============================================
+   АНИМИРОВАННЫЙ СКРОЛЛБАР
+   ============================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-purple), var(--accent-pink));
+}
+
+/* ============================================
+   ЭФФЕКТ МАГНИТНОЙ КНОПКИ
+   ============================================ */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   НОВЫЕ ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ
+   ============================================ */
+.decorative-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.decorative-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+.decorative-dot:nth-child(2) { animation-delay: 0.2s; }
+.decorative-dot:nth-child(3) { animation-delay: 0.4s; }
+.decorative-dot:nth-child(4) { animation-delay: 0.6s; }
+.decorative-dot:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ============================================
+   УЛУЧШЕННЫЕ КАРТОЧКИ BENTO
+   ============================================ */
+.bento-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 20px 60px rgba(255, 20, 147, 0.2),
+    0 0 80px rgba(255, 105, 180, 0.15);
+}
+
+/* ============================================
+   АНИМИРОВАННЫЙ ТЕКСТ
+   ============================================ */
+.animated-text {
+  background: linear-gradient(135deg, 
+    var(--accent-blue), 
+    var(--accent-purple), 
+    var(--accent-pink), 
+    var(--accent-blue));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGradient 5s ease infinite;
+}
+
+@keyframes textGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============================================
+   НОВЫЕ КЛАССЫ ДЛЯ ИСПОЛЬЗОВАНИЯ
+   ============================================ */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--accent-pink), 
+    var(--accent-purple), 
+    transparent);
+  margin: 60px 0;
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.feature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255, 105, 180, 0.1);
+  border: 1px solid rgba(255, 105, 180, 0.3);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: var(--accent-pink);
+  font-weight: 600;
+  margin: 4px;
+  transition: all 0.3s;
+}
+
+.feature-badge:hover {
+  background: rgba(255, 105, 180, 0.2);
+  transform: translateY(-2px);
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.4s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-pink);
+  box-shadow: 0 15px 40px rgba(255, 20, 147, 0.15);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}

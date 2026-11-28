@@ -85,10 +85,17 @@ const AppContent = () => {
       {/* АНИМИРОВАННЫЕ ВОЛНЫ ИЗ ЧАСТИЦ */}
       <ParticleWaves />
       
-      {/* ГРАДИЕНТНЫЕ ПЯТНА */}
-      <div className="blob blob-1" />
-      <div className="blob blob-2" />
-      <div className="blob blob-3" />
+{/* ГРАДИЕНТНЫЕ ПЯТНА */}
+<div className="blob blob-1" />
+<div className="blob blob-2" />
+<div className="blob blob-3" />
+
+{/* ПЛАВАЮЩИЕ ДЕКОРАТИВНЫЕ ФИГУРЫ */}
+<div className="floating-shapes">
+  <div className="floating-shape" />
+  <div className="floating-shape" />
+  <div className="floating-shape" />
+</div>
       
       <Header theme={theme} toggleTheme={toggleTheme} openModal={openModal} />
       
