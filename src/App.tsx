@@ -3,12 +3,6 @@ import { BrowserRouter, Routes, Route, Link, useNavigate, useParams, useLocation
 import './App.css'
 
 // ============================================
-// ИМПОРТЫ НОВЫХ КОМПОНЕНТОВ
-// ============================================
-import { Footer } from './components/Footer'
-import { ParticleWaves } from './components/ParticleWaves'
-
-// ============================================
 // ТИПЫ
 // ============================================
 type NewsCategory = 'all' | 'world' | 'russia' | 'olympiads' | 'events' | 'scientific'
@@ -64,7 +58,7 @@ interface Olympiad {
 }
 
 // ============================================
-// ДАННЫЕ (РЕГИОНЫ, НОВОСТИ, ОЛИМПИАДЫ)
+// ДАННЫЕ
 // ============================================
 const regions = [
   'Республика Адыгея', 'Республика Башкортостан', 'Республика Бурятия', 'Республика Алтай',
@@ -91,12 +85,11 @@ const regions = [
 ]
 const sortedRegions = [...regions].sort((a, b) => a.localeCompare(b, 'ru'))
 
-// ... (Вставь сюда весь массив newsData из твоего файла, он слишком длинный для этого сообщения, но он должен быть здесь) ...
-// Для примера оставлю структуру, скопируй данные из своего файла:
+// ВСТАВЬ СЮДА ВЕСЬ МАССИВ newsData ИЗ ТВОЕГО ФАЙЛА (он слишком длинный для этого сообщения)
+// Просто скопируй блок const newsData: NewsItem[] = [ ... ] из своего старого файла и вставь сюда
 const newsData: NewsItem[] = [
-   // СЮДА ВСТАВИТЬ ВСЕ ОБЪЕКТЫ НОВОСТЕЙ ИЗ ТВОЕГО ФАЙЛА
-   { id: 1, title: '...', date: '...', image: '...', shortDescription: '...', fullDescription: '...', source: '...', category: 'russia' },
-   // ... и так далее до id 23
+  // ... ТВОИ НОВОСТИ ...
+  { id: 1, title: 'Test', date: '2026-01-01', image: '', shortDescription: '', fullDescription: '', source: '', category: 'russia' }
 ]
 
 const todayEventsData: TodayEvent[] = [
@@ -104,10 +97,10 @@ const todayEventsData: TodayEvent[] = [
   { id: 2, month: 9, day: 20, year: 1842, title: 'Родился Джеймс Дьюар...', shortDescription: '...', fullDescription: '...', image: '/images/dewar.jpg' },
 ]
 
+// ВСТАВЬ СЮДА ВЕСЬ МАССИВ olympiadsData ИЗ ТВОЕГО ФАЙЛА
 const olympiadsData: Olympiad[] = [
-   // СЮДА ВСТАВИТЬ ВСЕ ОБЪЕКТЫ ОЛИМПИАД ИЗ ТВОЕГО ФАЙЛА
-   { id: 1, title: 'ВсОШ', subjects: ['математика'], level: 'Отсутствует', gradesMin: 4, gradesMax: 11, season: '2026/27', format: 'Гибрид', status: 'Подтверждено', registrationOpen: true, hasFutureEvents: true, rsoSh: false, nextAction: '...', checked: '...' },
-   // ... и так далее
+   // ... ТВОИ ОЛИМПИАДЫ ...
+   { id: 1, title: 'ВсОШ', subjects: ['математика'], level: 'Отсутствует', gradesMin: 4, gradesMax: 11, season: '2026/27', format: 'Гибрид', status: 'Подтверждено', registrationOpen: true, hasFutureEvents: true, rsoSh: false, nextAction: '...', checked: '...' }
 ]
 
 // ============================================
@@ -191,7 +184,7 @@ const getNextDate = (o: Olympiad): string | null => {
 }
 
 // ============================================
-// КОМПОНЕНТЫ (МОДАЛКИ, ШАПКА)
+// КОМПОНЕНТЫ
 // ============================================
 const Modal = ({ open, type, onClose }: { open: boolean; type: string; onClose: () => void }) => {
   if (!open) return null
@@ -228,9 +221,8 @@ const CookieBanner = ({ open, onAccept, onMore }: { open: boolean; onAccept: () 
   )
 }
 
-// ИСПРАВЛЕННЫЙ HEADER (убран currentPath, используется useLocation)
 const Header = ({ theme, toggleTheme, openModal }: { theme: 'dark' | 'light'; toggleTheme: () => void; openModal: (t: string) => void }) => {
-  const location = useLocation() // Используем хук вместо пропса
+  const location = useLocation()
   const [searchQuery, setSearchQuery] = useState('')
   const [searchInfo, setSearchInfo] = useState<{ query: string; count: number; current: number } | null>(null)
   const [newsMatches, setNewsMatches] = useState<NewsItem[]>([])
@@ -345,28 +337,24 @@ const Header = ({ theme, toggleTheme, openModal }: { theme: 'dark' | 'light'; to
 }
 
 // ============================================
-// СТРАНИЦЫ (КОПИРУЕМ ИЗ ТВОЕГО ФАЙЛА)
+// СТРАНИЦЫ (Заглушки для краткости, вставь свой код)
 // ============================================
-
-// ... (Скопируй сюда компоненты HomePage, NewsListPage, NewsDetailPage, MaterialsPage, ServicesPage, ContactsPage, PrivacyPolicyPage, TermsPage, ConsentPage, AboutPage, TodayWidget, TodayPage, OlympiadsPage, OlympiadDetailPage из твоего присланного файла) ...
-// Они должны быть здесь, чтобы AppContent мог их использовать.
-
-// Для краткости я не дублирую их код здесь, но ты просто вставляешь их между этой строкой и AppContent.
-// ВАЖНО: Убедись, что NewsListPage определен ДО NewsDispatcher.
+// ВАЖНО: Скопируй код всех страниц (HomePage, NewsListPage и т.д.) из своего старого файла и вставь сюда вместо заглушек.
+// Я оставил заглушки, чтобы код компилировался, но тебе нужно вернуть функционал.
 
 const HomePage = ({ openModal, openSocial }: { openModal: (t: string) => void; openSocial: (p: 'max' | 'tg') => void }) => {
-   // ... код из твоего файла ...
-   return <div>HomePage Placeholder</div> // ЗАМЕНИ НА РЕАЛЬНЫЙ КОД
+  // ... ВСТАВИТЬ КОД HomePage ...
+  return <div className="page"><h1>Главная</h1><p>Вставь код HomePage сюда</p></div>
 }
 
 const NewsListPage = ({ openModal }: { openModal: (t: string) => void }) => {
-    // ... код из твоего файла ...
-    return <div>NewsListPage Placeholder</div> // ЗАМЕНИ НА РЕАЛЬНЫЙ КОД
+  // ... ВСТАВИТЬ КОД NewsListPage ...
+  return <div className="page"><h1>Новости</h1><p>Вставь код NewsListPage сюда</p></div>
 }
 
 const NewsDetailPage = () => {
-    // ... код из твоего файла ...
-    return <div>NewsDetailPage Placeholder</div> // ЗАМЕНИ НА РЕАЛЬНЫЙ КОД
+  // ... ВСТАВИТЬ КОД NewsDetailPage ...
+  return <div className="page"><h1>Новость</h1></div>
 }
 
 const NewsDispatcher = ({ openModal }: { openModal: (t: string) => void }) => {
@@ -375,22 +363,20 @@ const NewsDispatcher = ({ openModal }: { openModal: (t: string) => void }) => {
   return <NewsListPage openModal={openModal} />
 }
 
-// ... остальные страницы ...
-const MaterialsPage = ({ openModal }: { openModal: (t: string) => void }) => <div>Materials</div>
-const ServicesPage = ({ openModal }: { openModal: (t: string) => void }) => <div>Services</div>
-const ContactsPage = () => <div>Contacts</div>
-const PrivacyPolicyPage = () => <div>Privacy</div>
-const TermsPage = () => <div>Terms</div>
-const ConsentPage = () => <div>Consent</div>
-const AboutPage = () => <div>About</div>
-const TodayPage = () => <div>Today</div>
-const OlympiadsPage = () => <div>Olympiads</div>
-const OlympiadDetailPage = () => <div>OlympiadDetail</div>
-const TodayWidget = () => <div>Widget</div>
-
+const MaterialsPage = ({ openModal }: { openModal: (t: string) => void }) => <div className="page">Материалы</div>
+const ServicesPage = ({ openModal }: { openModal: (t: string) => void }) => <div className="page">Услуги</div>
+const ContactsPage = () => <div className="page">Контакты</div>
+const PrivacyPolicyPage = () => <div className="page">Политика</div>
+const TermsPage = () => <div className="page">Соглашение</div>
+const ConsentPage = () => <div className="page">Согласие</div>
+const AboutPage = () => <div className="page">О проекте</div>
+const TodayPage = () => <div className="page">В этот день</div>
+const OlympiadsPage = () => <div className="page">Олимпиады</div>
+const OlympiadDetailPage = () => <div className="page">Детали олимпиады</div>
+const TodayWidget = () => <div>Виджет</div>
 
 // ============================================
-// ГЛАВНЫЙ КОМПОНЕНТ (APP CONTENT)
+// ГЛАВНЫЙ КОМПОНЕНТ
 // ============================================
 const AppContent = () => {
   const navigate = useNavigate()
@@ -402,7 +388,7 @@ const AppContent = () => {
   const [socialModal, setSocialModal] = useState<'max' | 'tg' | null>(null)
   const [socialCopied, setSocialCopied] = useState(false)
   
-  // Частицы для фона
+  // Частицы
   const [particles, setParticles] = useState<{id: number; left: number; size: number; duration: number; delay: number}[]>([])
 
   useEffect(() => {
@@ -444,9 +430,6 @@ const AppContent = () => {
 
   return (
     <div className="app">
-      {/* НОВЫЙ ФОН */}
-      <ParticleWaves />
-      
       {/* Частицы */}
       <div className="particles">
         {particles.map((p) => (
@@ -458,7 +441,6 @@ const AppContent = () => {
       <div className="blob blob-2" />
       <div className="blob blob-3" />
 
-      {/* ИСПРАВЛЕННЫЙ HEADER (без currentPath) */}
       <Header theme={theme} toggleTheme={toggleTheme} openModal={openModal} />
 
       <Routes>
@@ -498,8 +480,36 @@ const AppContent = () => {
         </div>
       </div>
 
-      {/* ИСПОЛЬЗУЕМ ИМПОРТИРОВАННЫЙ FOOTER */}
-      <Footer />
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-top">
+            <div className="footer-brand">
+              <div className="logo">
+                <span className="logo-icon">⚛️</span>
+                <span className="logo-text">Физик<span className="logo-accent">ум</span></span>
+              </div>
+              <p className="footer-description">Сайт про физику для школьников. Учимся, обсуждаем и влюбляемся в науку вместе.</p>
+            </div>
+            <div className="footer-links">
+              <div className="footer-column">
+                <h4>Проект</h4>
+                <Link className="footer-link" to="/about">О проекте</Link>
+                <Link className="footer-link" to="/contacts">Контакты</Link>
+              </div>
+              <div className="footer-column">
+                <h4>Документы</h4>
+                <Link className="footer-link" to="/terms">Пользовательское соглашение</Link>
+                <Link className="footer-link" to="/privacy">Политика конфиденциальности</Link>
+                <Link className="footer-link" to="/consent">Согласие на обработку ПД</Link>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>© 2026 Физикум. Все права защищены.</p>
+            <p className="footer-made">Сделано с ❤️ для любителей физики</p>
+          </div>
+        </div>
+      </footer>
 
       <CookieBanner open={!cookieAccepted} onAccept={acceptCookies} onMore={() => navigate('/privacy')} />
 
