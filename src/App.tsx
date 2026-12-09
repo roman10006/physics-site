@@ -540,4 +540,6 @@ export default function App() {
       <AppContent />
     </BrowserRouter>
   )
-}
+}git add .
+git commit -m "работай "
+git push
