@@ -124,9 +124,11 @@ body {
   position: fixed;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.35;
+  opacity: 0.4;
   pointer-events: none;
   z-index: 0;
+  /* Плавная смена цвета + движение */
+  animation: float 25s ease-in-out infinite, colorShift 20s ease-in-out infinite;
 }
 
 .blob-1 {
@@ -135,7 +137,7 @@ body {
   background: radial-gradient(circle, var(--accent-blue), var(--accent-purple));
   top: -250px;
   left: -250px;
-  animation: float 15s ease-in-out infinite;
+  animation-delay: 0s, 0s;
 }
 
 .blob-2 {
@@ -144,7 +146,8 @@ body {
   background: radial-gradient(circle, var(--accent-purple), var(--accent-pink));
   bottom: -200px;
   right: -150px;
-  animation: float 20s ease-in-out infinite reverse;
+  animation-delay: -5s, -7s;
+  animation-direction: reverse, alternate;
 }
 
 .blob-3 {
@@ -153,13 +156,56 @@ body {
   background: radial-gradient(circle, var(--accent-pink), var(--accent-blue));
   top: 40%;
   left: 50%;
-  animation: float 18s ease-in-out infinite;
+  animation-delay: -10s, -14s;
 }
 
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(50px, -30px) scale(1.1); }
-  66% { transform: translate(-30px, 50px) scale(0.9); }
+  33% { transform: translate(40px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+@keyframes colorShift {
+  0%, 100% { filter: blur(120px) hue-rotate(0deg); }
+  50% { filter: blur(120px) hue-rotate(45deg); }
+}
+/* ============ ФОН: ВСПЛЫВАЮЩИЕ ТОЧКИ (PARTICLES) ============ */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: var(--accent-purple);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px var(--accent-purple);
+  animation: rise 15s infinite ease-in;
+}
+
+/* Разные размеры и задержки для естественности */
+.particle:nth-child(odd) {
+  background: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-blue);
+}
+@keyframes rise {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
 }
 
 .app {

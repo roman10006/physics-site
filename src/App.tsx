@@ -21,6 +21,9 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
 import { TermsPage } from './pages/TermsPage'
 import { ConsentPage } from './pages/ConsentPage'
 
+// ============================================
+// ГЛАВНЫЙ КОМПОНЕНТ ПРИЛОЖЕНИЯ
+// ============================================
 const AppContent = () => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -33,38 +36,58 @@ const AppContent = () => {
   const [cookieAccepted, setCookieAccepted] = useState(() => {
     return localStorage.getItem('cookieAccepted') === 'true'
   })
+  const [stars, setStars] = useState<{x: number; y: number; size: number; delay: number}[]>([])
+  
+  // НОВОЕ: Состояние для всплывающих частиц
+  const [particles, setParticles] = useState<{id: number; left: number; size: number; duration: number; delay: number}[]>([])
+  
   const [socialModal, setSocialModal] = useState<'max' | 'tg' | null>(null)
   const [socialCopied, setSocialCopied] = useState(false)
-  
+
   useEffect(() => {
     document.body.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
-  
+
+  useEffect(() => {
+    const newStars = Array.from({length: 50}, () => ({
+      x: Math.random() * 100, y: Math.random() * 100,
+      size: Math.random() * 2 + 1, delay: Math.random() * 3,
+    }))
+    setStars(newStars)
+  }, [])
+
+  // НОВОЕ: Генерация частиц при загрузке
+  useEffect(() => {
+    const newParticles = Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100, // Позиция по горизонтали %
+      size: Math.random() * 4 + 2, // Размер от 2 до 6px
+      duration: Math.random() * 10 + 10, // Скорость всплытия от 10 до 20 сек
+      delay: Math.random() * 15, // Задержка старта
+    }))
+    setParticles(newParticles)
+  }, [])
+
+  // Скролл наверх при смене страницы
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [location.pathname])
-  
+
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark')
-  const openModal = (type: string) => {
-    setModalType(type)
-    setModalOpen(true)
-  }
-  const acceptCookies = () => {
-    setCookieAccepted(true)
-    localStorage.setItem('cookieAccepted', 'true')
-  }
-  
+  const openModal = (type: string) => { setModalType(type); setModalOpen(true) }
+  const acceptCookies = () => { setCookieAccepted(true); localStorage.setItem('cookieAccepted', 'true') }
+
   const socialLinks = {
-    max: { url: 'https://max.ru/join/u4jqdt9YuI7pJVBLpfm5P5V6VoQN8jDro6VdT_T_tsc', name: 'Физикум в MAX', icon: '' },
+    max: { url: 'https://max.ru/join/u4jqdt9YuI7pJVBLpfm5P5V6VoQN8jDro6VdT_T_tsc', name: 'Физикум в MAX', icon: '💬' },
     tg: { url: 'https://t.me/physicym', name: 'Физикум в Телеграм', icon: '✈️' },
   }
-  
+
   const openSocial = (platform: 'max' | 'tg') => {
     setSocialCopied(false)
     setSocialModal(platform)
   }
-  
+
   const copySocialLink = async (url: string) => {
     try {
       await navigator.clipboard.writeText(url)
@@ -79,29 +102,52 @@ const AppContent = () => {
     setSocialCopied(true)
     setTimeout(() => setSocialCopied(false), 2000)
   }
-  
+
   return (
     <div className="app">
-      {/* АНИМИРОВАННЫЕ ВОЛНЫ ИЗ ЧАСТИЦ */}
-      <ParticleWaves />
-      
-{/* ГРАДИЕНТНЫЕ ПЯТНА */}
-<div className="blob blob-1" />
-<div className="blob blob-2" />
-<div className="blob blob-3" />
+      {/* ЗВЁЗДЫ НА ФОНЕ */}
+      <div className="stars">
+        {stars.map((star, i) => (
+          <div key={i} className="star" style={{
+            left: `${star.x}%`, top: `${star.y}%`,
+            width: `${star.size}px`, height: `${star.size}px`,
+            animationDelay: `${star.delay}s`,
+          }} />
+        ))}
+      </div>
 
-{/* ПЛАВАЮЩИЕ ДЕКОРАТИВНЫЕ ФИГУРЫ */}
-<div className="floating-shapes">
-  <div className="floating-shape" />
-  <div className="floating-shape" />
-  <div className="floating-shape" />
-</div>
-      
-      <Header theme={theme} toggleTheme={toggleTheme} openModal={openModal} />
-      
+      {/* ГРАДИЕНТНЫЕ ПЯТНА (ОБЛАКА) */}
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
+      <div className="blob blob-3" />
+
+      {/* НОВОЕ: ВСПЛЫВАЮЩИЕ ТОЧКИ */}
+      <div className="particles">
+        {particles.map((p) => (
+          <div
+            key={p.id}
+            className="particle"
+            style={{
+              left: `${p.left}%`,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <Header
+        theme={theme}
+        toggleTheme={toggleTheme}
+        openModal={openModal}
+        currentPath={location.pathname}
+      />
+
       <Routes>
         <Route path="/" element={<HomePage openModal={openModal} openSocial={openSocial} />} />
-        <Route path="/news" element={<NewsDispatcher openModal={openModal} />} />
+        <Route path="/news" element={<NewsListPage openModal={openModal} />} />
         <Route path="/news/:param" element={<NewsDispatcher openModal={openModal} />} />
         <Route path="/materials" element={<MaterialsPage openModal={openModal} />} />
         <Route path="/olympiads" element={<OlympiadsPage />} />
@@ -124,27 +170,57 @@ const AppContent = () => {
           </main>
         } />
       </Routes>
-      
+
       {/* БЕГУЩАЯ СТРОКА */}
       <div className="ticker">
         <div className="ticker-content">
           <span>😂 Штирлиц стрелял вслепую. Слепая упала и зашептала «два-девять».</span>
-          <span>️ У Эйнштейна спросили: «Почему вы не пользуетесь мылом?» — «А зачем? У меня уже есть теория относительности.»</span>
+          <span>⚛️ У Эйнштейна спросили: «Почему вы не пользуетесь мылом?» — «А зачем? У меня уже есть теория относительности.»</span>
           <span>🔬 Чем больше знаешь, тем больше не знаешь.</span>
           <span>😂 Штирлиц стрелял вслепую. Слепая упала и зашептала «два-девять».</span>
           <span>⚛️ У Эйнштейна спросили: «Почему вы не пользуетесь мылом?» — «А зачем? У меня уже есть теория относительности.»</span>
           <span>🔬 Чем больше знаешь, тем больше не знаешь.</span>
         </div>
       </div>
-      
-      <Footer />
-      
+
+      {/* ПОДВАЛ */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-top">
+            <div className="footer-brand">
+              <div className="logo">
+                <span className="logo-icon">⚛️</span>
+                <span className="logo-text">Физик<span className="logo-accent">ум</span></span>
+              </div>
+              <p className="footer-description">Сайт про физику для школьников. Учимся, обсуждаем и влюбляемся в науку вместе.</p>
+            </div>
+            <div className="footer-links">
+              <div className="footer-column">
+                <h4>Проект</h4>
+                <Link className="footer-link" to="/about">О проекте</Link>
+                <Link className="footer-link" to="/contacts">Контакты</Link>
+              </div>
+              <div className="footer-column">
+                <h4>Документы</h4>
+                <Link className="footer-link" to="/terms">Пользовательское соглашение</Link>
+                <Link className="footer-link" to="/privacy">Политика конфиденциальности</Link>
+                <Link className="footer-link" to="/consent">Согласие на обработку ПД</Link>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>© 2026 Физикум. Все права защищены.</p>
+            <p className="footer-made">Сделано с ❤️ для любителей физики</p>
+          </div>
+        </div>
+      </footer>
+
       <CookieBanner
         open={!cookieAccepted}
         onAccept={acceptCookies}
         onMore={() => navigate('/privacy')}
       />
-      
+
       {/* МАЛЕНЬКОЕ ОКНО СОЦСЕТЕЙ */}
       {socialModal && (
         <div className="modal-overlay" onClick={() => setSocialModal(null)}>
@@ -173,7 +249,7 @@ const AppContent = () => {
           </div>
         </div>
       )}
-      
+
       <Modal open={modalOpen} type={modalType} onClose={() => setModalOpen(false)} />
     </div>
   )
