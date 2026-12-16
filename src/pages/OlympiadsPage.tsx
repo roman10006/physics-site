@@ -73,7 +73,7 @@ export const OlympiadsPage = () => {
   const [subject, setSubject] = useState('all')
   const [level, setLevel] = useState('all')
   const [grade, setGrade] = useState('all')
-  const [season, setSeason] = useState('all')
+  const [season, setSeason] = useState('2026/27')
   const [format, setFormat] = useState('all')
   const [sortBy, setSortBy] = useState('date')
   const [onlyRegOpen, setOnlyRegOpen] = useState(false)
@@ -100,11 +100,11 @@ export const OlympiadsPage = () => {
   ]
   const gradeOptions: SelectOption[] = [
     { value: 'all', label: '1–11' },
-    ...[5, 6, 7, 8, 9, 10, 11].map(g => ({ value: String(g), label: String(g) })),
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(g => ({ value: String(g), label: String(g) })),
   ]
   const seasonOptions: SelectOption[] = [
-    { value: 'all', label: 'Все сезоны' },
-    ...seasons.map(s => ({ value: s, label: s })),
+    { value: '2026/27', label: '2026/27' },
+    ...seasons.filter(s => s !== '2026/27').map(s => ({ value: s, label: s })),
   ]
   const formatOptions: SelectOption[] = [
     { value: 'all', label: 'Все' },
@@ -129,7 +129,7 @@ export const OlympiadsPage = () => {
     setSubject('all')
     setLevel('all')
     setGrade('all')
-    setSeason('all')
+    setSeason('2026/27')
     setFormat('all')
     setSortBy('date')
     setOnlyRegOpen(false)
@@ -293,7 +293,7 @@ export const OlympiadsPage = () => {
           <div className="news-empty olympiads-empty">
             <div className="news-empty-emoji">🏆</div>
             <h3>Ничего не найдено</h3>
-            <p>Попробуй изменить фильтры — или подожди: база олимпиад скоро пополнится!</p>
+            <p>Попробуй изменить фильтры.</p>
           </div>
         ) : (
           filtered.map(o => (

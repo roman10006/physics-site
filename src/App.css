@@ -4060,3 +4060,18 @@ body {
     margin-left: 0;
   }
 }
+/* ============ БОЛЕЕ ВЫСОКИЕ ПОЛЯ ФИЛЬТРОВ ============ */
+.olympiads-input,
+.oly-select-btn,
+.olympiads-checkbox {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.olympiads-filters {
+  gap: 26px;
+}
+
+.olympiads-filters-row {
+  gap: 18px;
+}
