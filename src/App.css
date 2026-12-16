@@ -21,7 +21,7 @@
   --bg-primary: #fafbff;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f3f4ff;
-  --bg-card-hover: #ffffff;
+  --bg-card-hover: #ffffff; 
   --border: rgba(99, 102, 241, 0.12);
   --border-strong: rgba(99, 102, 241, 0.24);
   --text-primary: #0f0e2d;
@@ -49,7 +49,7 @@
   --bg-primary: #0f0a1e;
   --bg-secondary: #1a1233;
   --bg-tertiary: #241a47;
-  --bg-card-hover: #2d2158;
+  --bg-card-hover: #241a47;
   --border: rgba(139, 92, 246, 0.2);
   --border-strong: rgba(139, 92, 246, 0.4);
   --text-primary: #f3e8ff;
@@ -4110,3 +4110,35 @@ body {
 [data-theme="dark"] .olympiads-suggest {
   background: #2a1f4d !important;
 }
+/* ============ ГАРАНТИРОВАННАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
+.olympiads-filters,
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest,
+.olympiad-card,
+.olympiads-count-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.olympiads-filters { background-color: #f6f9fe !important; }
+
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest,
+.olympiad-card,
+.olympiads-count-badge { background-color: #ffffff !important; }
+
+[data-theme="dark"] .olympiads-filters { background-color: #1e1639 !important; }
+
+[data-theme="dark"] .olympiads-input,
+[data-theme="dark"] .oly-select-btn,
+[data-theme="dark"] .oly-select-dropdown,
+[data-theme="dark"] .olympiads-checkbox,
+[data-theme="dark"] .olympiads-suggest,
+[data-theme="dark"] .olympiad-card,
+[data-theme="dark"] .olympiads-count-badge { background-color: #241a47 !important; }
