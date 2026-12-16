@@ -2409,18 +2409,6 @@ body {
   font-size: 1.3rem;
 }
 
-.olympiads-filters {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow-md);
-}
-
 .olympiads-filters-row {
   display: flex;
   gap: 14px;
@@ -3153,9 +3141,6 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
   
-  .olympiads-filters {
-    padding: 20px;
-  }
   
   .olympiads-search-btn {
     margin-left: 0;
@@ -3612,7 +3597,7 @@ body {
   background: var(--oly-panel);
   border: 1px solid var(--oly-card-border);
   border-radius: 24px;
-  padding: 32px;
+  padding: 50px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -4052,10 +4037,6 @@ body {
   .olympiads-page {
     padding: 24px 16px 40px;
   }
-.olympiads-filters {
-  padding: 50px;  /* ← отступ внутри панели от краёв до полей (все стороны) */
-  gap: 22px;      /* ← расстояние МЕЖДУ рядами фильтров */
-}
   .olympiads-search-btn {
     width: 100%;
     margin-left: 0;
@@ -4085,10 +4066,6 @@ body {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Светлая тема: плотные цвета */
-.olympiads-filters {
-  background: #f6f9fe !important;
-}
 
 .olympiads-input,
 .oly-select-btn,
@@ -4098,10 +4075,6 @@ body {
   background: #ffffff !important;
 }
 
-/* Тёмная тема: плотные цвета */
-[data-theme="dark"] .olympiads-filters {
-  background: #1e1639 !important;
-}
 
 [data-theme="dark"] .olympiads-input,
 [data-theme="dark"] .oly-select-btn,
@@ -4109,6 +4082,18 @@ body {
 [data-theme="dark"] .olympiads-checkbox,
 [data-theme="dark"] .olympiads-suggest {
   background: #2a1f4d !important;
+}
+/* ============ ГАРАНТИРОВАННАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
+.olympiads-filters,
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest,
+.olympiad-card,
+.olympiads-count-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 /* ============ ГАРАНТИРОВАННАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
 .olympiads-filters,
