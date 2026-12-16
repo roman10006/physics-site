@@ -4152,3 +4152,93 @@ body {
     margin-left: 0;
   }
 }
+/* ============ ФИНАЛЬНЫЙ ФИКС: СЛОИ ФОНА И ЦВЕТА ОЛИМПИАД ============ */
+
+/* 1. Фон (волны, пятна, точки, звёзды) ТЕПЕРЬ ПОД контентом, а не поверх */
+.stars,
+.blob,
+.particles {
+  z-index: -1 !important;
+}
+
+.app canvas {
+  z-index: -1 !important;
+}
+
+/* 2. Переменные олимпиад (на случай, если потерялись) */
+[data-theme="light"] {
+  --oly-panel: #ffffff;
+  --oly-field: #f8fafc;
+  --oly-field-border: #e2e8f0;
+  --oly-label: #64748b;
+  --oly-hover: #eff6ff;
+  --oly-active: #2f7bf6;
+  --oly-btn: #2f7bf6;
+  --oly-card: #ffffff;
+  --oly-card-border: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --oly-panel: #241a47;
+  --oly-field: #1a1233;
+  --oly-field-border: rgba(167, 139, 250, 0.35);
+  --oly-label: rgba(243, 232, 255, 0.6);
+  --oly-hover: rgba(167, 139, 250, 0.15);
+  --oly-active: #c4b5fd;
+  --oly-btn: #8b5cf6;
+  --oly-card: #2d2150;
+  --oly-card-border: rgba(167, 139, 250, 0.25);
+}
+
+/* 3. Плотные фоны панели и полей */
+.olympiads-filters {
+  background: var(--oly-panel) !important;
+  border: 1px solid var(--oly-card-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest,
+.olympiad-icon,
+.olympiad-chip,
+.olympiads-count-badge {
+  background: var(--oly-field) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.olympiad-card {
+  background: var(--oly-card) !important;
+  border: 1px solid var(--oly-card-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 4. Кнопка «Найти» — всегда видимая */
+.olympiads-search-btn {
+  background: var(--oly-btn) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 16px 38px !important;
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  cursor: pointer;
+  font-family: inherit;
+  margin-left: auto;
+  box-shadow: 0 6px 18px rgba(47, 123, 246, 0.35);
+}
+
+.olympiads-search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(47, 123, 246, 0.45);
+}
+
+/* 5. Подписи полей */
+.olympiads-filter label {
+  color: var(--oly-label) !important;
+}
