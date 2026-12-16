@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { olympiadsData, olympiadPlural, getNextDate } from '../data/olympiadsData'
-import { formatDate } from '../utils/formatDate'
+import { olympiadsData, olympiadPlural, subjectIcons, getNextDate } from '../data/olympiadsData'
 
 export const OlympiadsPage = () => {
   const navigate = useNavigate()
@@ -17,18 +16,18 @@ export const OlympiadsPage = () => {
   const [onlyRsoSh, setOnlyRsoSh] = useState(false)
   const [showSuggest, setShowSuggest] = useState(false)
   const [calendarOpen, setCalendarOpen] = useState(false)
-  
+
   useEffect(() => { document.title = 'Олимпиады школьников — Физикум' }, [])
-  
+
   const subjects = Array.from(new Set(olympiadsData.flatMap(o => o.subjects))).sort((a, b) => a.localeCompare(b, 'ru'))
   const seasons = Array.from(new Set(olympiadsData.map(o => o.season)))
-  
+
   const suggestions = showSuggest
     ? olympiadsData
         .filter(o => o.title.toLowerCase().includes(nameQuery.trim().toLowerCase()))
         .slice(0, 6)
     : []
-  
+
   const resetFilters = () => {
     setNameQuery('')
     setSubject('all')
@@ -41,7 +40,7 @@ export const OlympiadsPage = () => {
     setOnlyFuture(false)
     setOnlyRsoSh(false)
   }
-  
+
   const filtered = olympiadsData
     .filter(o => {
       if (nameQuery.trim() && !o.title.toLowerCase().includes(nameQuery.trim().toLowerCase())) return false
@@ -70,30 +69,34 @@ export const OlympiadsPage = () => {
       if (sortBy === 'level') return a.level.localeCompare(b.level)
       return a.title.localeCompare(b.title, 'ru')
     })
-  
+
   const calendarDates = olympiadsData
     .flatMap(o => (o.keyDates || []).map(d => ({ ...d, title: o.title })))
     .sort((a, b) => a.date.localeCompare(b.date))
-  
+
   const scrollToResults = () => {
     document.getElementById('olympiads-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  
+
   return (
     <main className="page olympiads-page">
+      {/* Хлебные крошки */}
       <div className="olympiads-breadcrumbs">
         <Link to="/">Главная</Link>
         <span>/</span>
         <span>Олимпиады</span>
       </div>
+
       <div className="olympiads-header">
         <div>
           <h1 className="olympiads-title">Олимпиады школьников</h1>
-          <p className="olympiads-subtitle">Профили, уровни, актуальные сроки и льготы университетов в одном каталоге</p>
+          <p className="olympiads-subtitle">
+            Перечень 2026/27: профили и уровни выбранного сезона. Прошлые годы доступны в фильтре «Сезон».
+          </p>
         </div>
         <div className="olympiads-header-right">
           <div className="olympiads-count-badge">
-            <span>🎓</span>
+            <span>🏆</span>
             <strong>{filtered.length}</strong>
             <span>{olympiadPlural(filtered.length)}</span>
           </div>
@@ -102,6 +105,8 @@ export const OlympiadsPage = () => {
           </button>
         </div>
       </div>
+
+      {/* Панель фильтров */}
       <div className="olympiads-filters">
         <div className="olympiads-filters-row">
           <div className="olympiads-filter olympiads-filter-wide">
@@ -133,6 +138,7 @@ export const OlympiadsPage = () => {
               )}
             </div>
           </div>
+
           <div className="olympiads-filter">
             <label>Предмет</label>
             <select className="olympiads-select" value={subject} onChange={e => setSubject(e.target.value)}>
@@ -140,22 +146,27 @@ export const OlympiadsPage = () => {
               {subjects.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
+
           <div className="olympiads-filter">
             <label>Уровень</label>
             <select className="olympiads-select" value={level} onChange={e => setLevel(e.target.value)}>
               <option value="all">Все уровни</option>
-              <option value="I">Уровень I</option>
-              <option value="II">Уровень II</option>
-              <option value="III">Уровень III</option>
+              <option value="I">1</option>
+              <option value="II">2</option>
+              <option value="III">3</option>
             </select>
           </div>
+
           <div className="olympiads-filter">
             <label>Класс</label>
             <select className="olympiads-select" value={grade} onChange={e => setGrade(e.target.value)}>
-              <option value="all">1-11</option>
-              {[5, 6, 7, 8, 9, 10, 11].map(g => <option key={g} value={g}>{g} класс</option>)}
+              <option value="all">1–11</option>
+              {[5, 6, 7, 8, 9, 10, 11].map(g => <option key={g} value={g}>{g}</option>)}
             </select>
           </div>
+        </div>
+
+        <div className="olympiads-filters-row">
           <div className="olympiads-filter">
             <label>Сезон</label>
             <select className="olympiads-select" value={season} onChange={e => setSeason(e.target.value)}>
@@ -163,8 +174,7 @@ export const OlympiadsPage = () => {
               {seasons.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
-        </div>
-        <div className="olympiads-filters-row">
+
           <div className="olympiads-filter">
             <label>Формат</label>
             <select className="olympiads-select" value={format} onChange={e => setFormat(e.target.value)}>
@@ -174,6 +184,7 @@ export const OlympiadsPage = () => {
               <option value="Гибрид">Гибрид</option>
             </select>
           </div>
+
           <div className="olympiads-filter">
             <label>Сортировка</label>
             <select className="olympiads-select" value={sortBy} onChange={e => setSortBy(e.target.value)}>
@@ -182,14 +193,19 @@ export const OlympiadsPage = () => {
               <option value="level">По уровню</option>
             </select>
           </div>
+
           <label className="olympiads-checkbox">
             <input type="checkbox" checked={onlyRegOpen} onChange={e => setOnlyRegOpen(e.target.checked)} />
             Регистрация открыта
           </label>
+
           <label className="olympiads-checkbox">
             <input type="checkbox" checked={onlyFuture} onChange={e => setOnlyFuture(e.target.checked)} />
             Есть будущие события
           </label>
+        </div>
+
+        <div className="olympiads-filters-row">
           <label className="olympiads-checkbox">
             <input type="checkbox" checked={onlyRsoSh} onChange={e => setOnlyRsoSh(e.target.checked)} />
             Входит в перечень РСОШ
@@ -198,55 +214,79 @@ export const OlympiadsPage = () => {
           <button className="olympiads-reset-btn" onClick={resetFilters}>Сбросить</button>
         </div>
       </div>
+
+      {/* Карточки олимпиад */}
       <div className="olympiads-grid" id="olympiads-results">
         {filtered.length === 0 ? (
           <div className="news-empty olympiads-empty">
-            <div className="news-empty-emoji">🎓</div>
+            <div className="news-empty-emoji">🏆</div>
             <h3>Ничего не найдено</h3>
             <p>Попробуй изменить фильтры — или подожди: база олимпиад скоро пополнится!</p>
           </div>
         ) : (
-          filtered.map(o => (
-            <article key={o.id} className="olympiad-card" onClick={() => navigate(`/olympiads/${o.id}`)}>
-              <h3 className="olympiad-title">{o.title}</h3>
-              <div className="olympiad-status-row">
-                <span className="olympiad-status">{o.status} · {o.season}</span>
-                <span className="olympiad-chip olympiad-chip-level">
-                  {o.level === 'Отсутствует' ? 'Без уровня' : `Уровень ${o.level}`}
-                </span>
-              </div>
-              <div className="olympiad-chips">
-                {o.subjects.slice(0, 3).map(s => (
-                  <span key={s} className="olympiad-chip">{s}</span>
-                ))}
-                {o.subjects.length > 3 && (
-                  <span className="olympiad-chip olympiad-chip-more">+{o.subjects.length - 3}</span>
-                )}
-              </div>
-              <div className="olympiad-next">
-                <span className="olympiad-next-label">Ближайшее действие</span>
-                <span className="olympiad-next-value">{o.nextAction}</span>
-              </div>
-              <div className="olympiad-footer">
-                <div className="olympiad-footer-stat">
-                  <span className="olympiad-footer-value">{o.gradesMin}–{o.gradesMax}</span>
-                  <span className="olympiad-footer-label">классы</span>
+          filtered.map(o => {
+            const nextDate = getNextDate(o)
+            return (
+              <article key={o.id} className="olympiad-card" onClick={() => navigate(`/olympiads/${o.id}`)}>
+                <div className="olympiad-card-top">
+                  <div className="olympiad-icon">
+                    {subjectIcons[o.subjects[0]] || '🏆'}
+                  </div>
+                  <h3 className="olympiad-title">{o.title}</h3>
                 </div>
-                <div className="olympiad-footer-divider" />
-                <div className="olympiad-footer-stat">
-                  <span className="olympiad-footer-value">{o.universities ?? '—'}</span>
-                  <span className="olympiad-footer-label">вузов с льготами</span>
+
+                <div className="olympiad-status-row">
+                  <span className="olympiad-status">{o.status} · {o.season}</span>
+                  {o.level !== 'Отсутствует' && (
+                    <span className="olympiad-chip olympiad-chip-level">
+                      Уровень {o.level}
+                    </span>
+                  )}
                 </div>
-              </div>
-            </article>
-          ))
+
+                <div className="olympiad-chips">
+                  {o.subjects.slice(0, 4).map(s => (
+                    <span key={s} className="olympiad-chip">{s}</span>
+                  ))}
+                  {o.subjects.length > 4 && (
+                    <span className="olympiad-chip olympiad-chip-more">+{o.subjects.length - 4}</span>
+                  )}
+                </div>
+
+                <div className="olympiad-next">
+                  <span className="olympiad-next-label">Ближайшее действие</span>
+                  <span className="olympiad-next-value">
+                    {nextDate ? o.nextAction : 'Расписание ожидается'}
+                  </span>
+                </div>
+
+                <div className="olympiad-footer">
+                  <div className="olympiad-footer-stat">
+                    <span className="olympiad-footer-value">{o.universities ?? '—'}</span>
+                    <span className="olympiad-footer-label">вузов с льготами</span>
+                  </div>
+                  <div className="olympiad-footer-divider" />
+                  <div className="olympiad-footer-stat">
+                    <span className="olympiad-footer-value">{o.gradesMin}–{o.gradesMax}</span>
+                    <span className="olympiad-footer-label">классы</span>
+                  </div>
+                </div>
+
+                <div className="olympiad-checked">
+                  Проверено {o.checked}
+                </div>
+              </article>
+            )
+          })
         )}
       </div>
+
+      {/* МОДАЛКА КАЛЕНДАРЯ */}
       {calendarOpen && (
         <div className="modal-overlay" onClick={() => setCalendarOpen(false)}>
           <div className="modal-content olympiads-calendar-modal" onClick={e => e.stopPropagation()}>
             <button className="modal-close" onClick={() => setCalendarOpen(false)}>✕</button>
-            <div className="modal-emoji"></div>
+            <div className="modal-emoji">📅</div>
             <h2 className="modal-title">Календарь олимпиад</h2>
             <p className="modal-subtext">Ближайшие ключевые даты из базы олимпиад</p>
             <div className="calendar-list">
@@ -255,7 +295,7 @@ export const OlympiadsPage = () => {
               ) : (
                 calendarDates.map((d, i) => (
                   <div key={i} className="calendar-item">
-                    <span className="calendar-date">{formatDate(d.date)}</span>
+                    <span className="calendar-date">{new Date(d.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                     <div>
                       <div className="calendar-label">{d.label}</div>
                       <div className="calendar-title">{d.title}</div>
