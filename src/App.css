@@ -3502,54 +3502,420 @@ body {
     color: #666;
   }
 }
+
 /* ============================================
-   КАРТОЧКИ ОЛИМПИАД (ОБНОВЛЁННЫЕ)
+   ОЛИМПИАДЫ v3 — ЦВЕТА И ФОРМЫ КАК НА ОРИГИНАЛЕ
    ============================================ */
-.olympiad-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 24px;
-  min-height: 450px;
+[data-theme="light"] {
+  --oly-panel: #f6f9fe;
+  --oly-field: #ffffff;
+  --oly-field-border: #e4eaf3;
+  --oly-label: #94a3b8;
+  --oly-hover: #eef4ff;
+  --oly-active: #2f7bf6;
+  --oly-btn: #2f7bf6;
+  --oly-card: #ffffff;
+  --oly-card-border: #e9eef6;
+}
+
+[data-theme="dark"] {
+  --oly-panel: #1e1639;
+  --oly-field: #2a1f4d;
+  --oly-field-border: rgba(167, 139, 250, 0.28);
+  --oly-label: rgba(243, 232, 255, 0.5);
+  --oly-hover: rgba(167, 139, 250, 0.16);
+  --oly-active: #c4b5fd;
+  --oly-btn: #8b5cf6;
+  --oly-card: #241a47;
+  --oly-card-border: rgba(167, 139, 250, 0.2);
+}
+
+/* Страница на всю ширину */
+.olympiads-page {
+  max-width: 2100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 48px 70px;
+}
+
+.olympiads-breadcrumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--oly-label);
+  margin-bottom: 28px;
+}
+
+.olympiads-breadcrumbs a {
+  color: var(--oly-active);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.olympiads-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.olympiads-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.olympiads-title {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.olympiads-subtitle {
+  color: var(--text-secondary);
+  text-align: left;
+  margin: 0;
+  max-width: 760px;
+  font-size: 1rem;
+}
+
+.olympiads-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.olympiads-count-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 100px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.olympiads-count-badge strong {
+  color: var(--oly-active);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* ПАНЕЛЬ ФИЛЬТРОВ — плотная, скруглённая, на всю ширину */
+.olympiads-filters {
+  background: var(--oly-panel);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 24px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 22px;
+  margin-bottom: 36px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+}
+
+.olympiads-filters-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.olympiads-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 160px;
+}
+
+.olympiads-filter-wide {
+  flex: 2.4;
+  min-width: 260px;
+}
+
+.olympiads-filter label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--oly-label);
+}
+
+/* Поле ввода */
+.olympiads-input {
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+  font-family: inherit;
+  width: 100%;
   transition: var(--transition);
-  cursor: pointer;
+}
+
+.olympiads-input::placeholder {
+  color: var(--oly-label);
+}
+
+.olympiads-input:focus {
+  outline: none;
+  border-color: var(--oly-active);
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+}
+
+/* КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК */
+.oly-select {
   position: relative;
 }
 
+.oly-select-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+}
+
+.oly-select-btn:hover {
+  border-color: var(--oly-active);
+}
+
+.oly-select-btn-open {
+  border-color: var(--oly-active);
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+}
+
+.oly-select-arrow {
+  color: var(--oly-label);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.oly-select-arrow-open {
+  transform: rotate(180deg);
+}
+
+.oly-select-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  animation: fadeIn 0.15s ease;
+}
+
+.oly-select-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.oly-select-option:hover {
+  background: var(--oly-hover);
+}
+
+.oly-select-option-active {
+  background: var(--oly-hover);
+  color: var(--oly-active);
+  font-weight: 600;
+}
+
+/* Чекбоксы */
+.olympiads-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.olympiads-checkbox:hover {
+  border-color: var(--oly-active);
+}
+
+.olympiads-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--oly-btn);
+  cursor: pointer;
+}
+
+/* Кнопка "Найти" — как на оригинале */
+.olympiads-search-btn {
+  margin-left: auto;
+  background: var(--oly-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  box-shadow: 0 6px 18px rgba(47, 123, 246, 0.35);
+}
+
+.olympiads-search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(47, 123, 246, 0.45);
+}
+
+.olympiads-reset-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 14px 10px;
+  transition: var(--transition);
+}
+
+.olympiads-reset-btn:hover {
+  color: var(--oly-active);
+}
+
+/* Подсказки названия — непрозрачные */
+.olympiads-suggest-wrap {
+  position: relative;
+}
+
+.olympiads-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  z-index: 50;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  animation: fadeIn 0.15s ease;
+}
+
+.olympiads-suggest-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.olympiads-suggest-item:hover {
+  background: var(--oly-hover);
+  color: var(--oly-active);
+}
+
+/* СЕТКА КАРТОЧЕК — 4 колонки на всю ширину */
+.olympiads-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.olympiads-empty {
+  grid-column: 1 / -1;
+}
+
+.olympiad-card {
+  background: var(--oly-card);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 18px;
+  padding: 24px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
 .olympiad-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent-purple);
-  box-shadow: 0 15px 50px rgba(139, 92, 246, 0.2);
+  transform: translateY(-5px);
+  border-color: var(--oly-active);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
 }
 
 .olympiad-card-top {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  margin-bottom: 8px;
 }
 
 .olympiad-icon {
-  font-size: 2rem;
+  font-size: 1.6rem;
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(167, 139, 250, 0.15));
-  border-radius: 16px;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  border-radius: 50%;
 }
 
 .olympiad-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.01em;
-  flex: 1;
 }
 
 .olympiad-status-row {
@@ -3557,51 +3923,50 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
 }
 
 .olympiad-status {
   display: inline-block;
   width: fit-content;
-  background: rgba(16, 185, 129, 0.12);
-  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.1);
+  color: #0f9d6e;
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 4px 12px;
   border-radius: 100px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+}
+
+[data-theme="dark"] .olympiad-status {
+  color: var(--accent-green);
 }
 
 .olympiad-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 8px;
 }
 
 .olympiad-chip {
-  background: var(--bg-primary);
-  border: 1px dashed var(--border-strong);
+  background: var(--oly-field);
+  border: 1px dashed var(--oly-field-border);
   color: var(--text-secondary);
   padding: 4px 12px;
   border-radius: 100px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .olympiad-chip-level {
-  border-style: dashed;
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  color: var(--oly-active);
   font-weight: 700;
 }
 
 .olympiad-chip-more {
-  border-style: dashed;
-  color: var(--text-muted);
+  color: var(--oly-label);
 }
 
 .olympiad-next {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--oly-field-border);
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -3610,26 +3975,25 @@ body {
 }
 
 .olympiad-next-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: 0.72rem;
+  color: var(--oly-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .olympiad-next-value {
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .olympiad-footer {
   display: flex;
   align-items: center;
-  gap: 16px;
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  margin-top: 8px;
+  gap: 14px;
+  border-top: 1px solid var(--oly-field-border);
+  padding-top: 12px;
 }
 
 .olympiad-footer-stat {
@@ -3640,18 +4004,15 @@ body {
 }
 
 .olympiad-footer-value {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 900;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text-primary);
   line-height: 1.1;
 }
 
 .olympiad-footer-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.7rem;
+  color: var(--oly-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -3659,12 +4020,43 @@ body {
 .olympiad-footer-divider {
   width: 1px;
   align-self: stretch;
-  background: var(--border);
+  background: var(--oly-field-border);
 }
 
 .olympiad-checked {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-align: center;
-  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--oly-label);
+  text-align: left;
+}
+
+/* Адаптив */
+@media (max-width: 1500px) {
+  .olympiads-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .olympiads-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .olympiads-page {
+    padding: 32px 24px 50px;
+  }
+}
+
+@media (max-width: 680px) {
+  .olympiads-grid {
+    grid-template-columns: 1fr;
+  }
+  .olympiads-page {
+    padding: 24px 16px 40px;
+  }
+  .olympiads-filters {
+    padding: 20px;
+  }
+  .olympiads-search-btn {
+    width: 100%;
+    margin-left: 0;
+  }
 }
