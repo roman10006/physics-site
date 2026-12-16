@@ -1,8 +1,3 @@
-/* ============================================
-   ФИЗИКУМ — ПРОФЕССИОНАЛЬНЫЙ ДИЗАЙН
-   Вдохновлено: Linear, Vercel, Stripe, Apple
-   ============================================ */
-
 :root {
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -3488,39 +3483,18 @@ body {
   }
 }
 
-/* Страница на всю ширину */
+/* ============================================
+   СТРАНИЦА ОЛИМПИАД — ИСПРАВЛЕННАЯ ВЕРСИЯ
+   Полностью непрозрачные карточки с контрастом
+   ============================================ */
+
 .olympiads-page {
   max-width: 2100px;
   width: 100%;
   margin: 0 auto;
   padding: 40px 48px 70px;
 }
-/* ============================================
-   ОЛИМПИАДЫ v3 — ЦВЕТА И ФОРМЫ КАК НА ОРИГИНАЛЕ
-   ============================================ */
-[data-theme="light"] {
-  --oly-panel: #f6f9fe;
-  --oly-field: #ffffff;
-  --oly-field-border: #e4eaf3;
-  --oly-label: #94a3b8;
-  --oly-hover: #eef4ff;
-  --oly-active: #2f7bf6;
-  --oly-btn: #2f7bf6;
-  --oly-card: #ffffff;
-  --oly-card-border: #e9eef6;
-}
 
-[data-theme="dark"] {
-  --oly-panel: #1e1639;
-  --oly-field: #2a1f4d;
-  --oly-field-border: rgba(167, 139, 250, 0.28);
-  --oly-label: rgba(243, 232, 255, 0.5);
-  --oly-hover: rgba(167, 139, 250, 0.16);
-  --oly-active: #c4b5fd;
-  --oly-btn: #8b5cf6;
-  --oly-card: #241a47;
-  --oly-card-border: rgba(167, 139, 250, 0.2);
-}
 .olympiads-breadcrumbs {
   display: flex;
   gap: 8px;
@@ -3575,13 +3549,18 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-card-border);
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 100px;
   padding: 12px 22px;
   font-size: 1rem;
   color: var(--text-secondary);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .olympiads-count-badge {
+  background: #2d2150 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
 }
 
 .olympiads-count-badge strong {
@@ -3590,17 +3569,25 @@ body {
   font-weight: 800;
 }
 
-/* ПАНЕЛЬ ФИЛЬТРОВ — плотная, скруглённая, на всю ширину */
+/* ПАНЕЛЬ ФИЛЬТРОВ — БЕЛАЯ, НЕПРОЗРАЧНАЯ, С ТЕНЬЮ */
 .olympiads-filters {
-  background: var(--oly-panel);
-  border: 1px solid var(--oly-card-border);
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 24px;
-  padding: 50px;
+  padding: 40px 48px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
   margin-bottom: 36px;
-  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .olympiads-filters {
+  background: #241a47 !important;
+  border-color: rgba(167, 139, 250, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2) !important;
 }
 
 .olympiads-filters-row {
@@ -3628,30 +3615,49 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--oly-label);
+  color: #64748b;
 }
 
-/* Поле ввода */
+[data-theme="dark"] .olympiads-filter label {
+  color: rgba(243, 232, 255, 0.6);
+}
+
+/* ПОЛЕ ВВОДА — БЕЛОЕ С ЧЁТКОЙ РАМКОЙ */
 .olympiads-input {
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
   color: var(--text-primary);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   font-size: 0.98rem;
   font-family: inherit;
   width: 100%;
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .olympiads-input {
+  background: #1a1233 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
 }
 
 .olympiads-input::placeholder {
-  color: var(--oly-label);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .olympiads-input::placeholder {
+  color: rgba(243, 232, 255, 0.4);
 }
 
 .olympiads-input:focus {
   outline: none;
-  border-color: var(--oly-active);
-  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+  border-color: var(--oly-active) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.15);
+}
+
+[data-theme="dark"] .olympiads-input:focus {
+  background: #1e1639 !important;
 }
 
 /* КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК */
@@ -3665,29 +3671,46 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
   color: var(--text-primary);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   font-size: 0.98rem;
   font-family: inherit;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.2s ease;
   text-align: left;
+  backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .oly-select-btn {
+  background: #1a1233 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
 }
 
 .oly-select-btn:hover {
-  border-color: var(--oly-active);
+  border-color: #cbd5e1 !important;
+  background: #ffffff !important;
+}
+
+[data-theme="dark"] .oly-select-btn:hover {
+  border-color: rgba(167, 139, 250, 0.5) !important;
+  background: #1e1639 !important;
 }
 
 .oly-select-btn-open {
-  border-color: var(--oly-active);
-  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+  border-color: var(--oly-active) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.15);
+}
+
+[data-theme="dark"] .oly-select-btn-open {
+  background: #1e1639 !important;
 }
 
 .oly-select-arrow {
-  color: var(--oly-label);
+  color: #94a3b8;
   font-size: 0.9rem;
   transition: transform 0.2s ease;
 }
@@ -3701,22 +3724,29 @@ body {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
   border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
   z-index: 60;
   max-height: 260px;
   overflow-y: auto;
   padding: 6px;
   animation: fadeIn 0.15s ease;
+  backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .oly-select-dropdown {
+  background: #2d2150 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .oly-select-option {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: none;
   background: transparent;
   border-radius: 8px;
@@ -3728,34 +3758,53 @@ body {
 }
 
 .oly-select-option:hover {
-  background: var(--oly-hover);
+  background: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .oly-select-option:hover {
+  background: rgba(167, 139, 250, 0.15) !important;
 }
 
 .oly-select-option-active {
-  background: var(--oly-hover);
+  background: #eff6ff !important;
   color: var(--oly-active);
   font-weight: 600;
 }
 
-/* Чекбоксы */
+[data-theme="dark"] .oly-select-option-active {
+  background: rgba(167, 139, 250, 0.2) !important;
+}
+
+/* ЧЕКБОКСЫ — БЕЛЫЕ С РАМКОЙ */
 .olympiads-checkbox {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 16px 20px;
   color: var(--text-secondary);
   font-size: 0.95rem;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .olympiads-checkbox {
+  background: #1a1233 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
 }
 
 .olympiads-checkbox:hover {
-  border-color: var(--oly-active);
+  border-color: var(--oly-active) !important;
+  background: #ffffff !important;
+}
+
+[data-theme="dark"] .olympiads-checkbox:hover {
+  background: #1e1639 !important;
 }
 
 .olympiads-checkbox input {
@@ -3765,14 +3814,14 @@ body {
   cursor: pointer;
 }
 
-/* Кнопка "Найти" — как на оригинале */
+/* КНОПКА "НАЙТИ" */
 .olympiads-search-btn {
   margin-left: auto;
   background: var(--oly-btn);
   color: #ffffff;
   border: none;
   border-radius: 14px;
-  padding: 14px 36px;
+  padding: 16px 38px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
@@ -3794,7 +3843,7 @@ body {
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  padding: 14px 10px;
+  padding: 16px 12px;
   transition: var(--transition);
 }
 
@@ -3802,7 +3851,7 @@ body {
   color: var(--oly-active);
 }
 
-/* Подсказки названия — непрозрачные */
+/* ПОДСКАЗКИ НАЗВАНИЯ */
 .olympiads-suggest-wrap {
   position: relative;
 }
@@ -3812,22 +3861,29 @@ body {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
   border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
   z-index: 50;
   max-height: 260px;
   overflow-y: auto;
   padding: 6px;
   animation: fadeIn 0.15s ease;
+  backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .olympiads-suggest {
+  background: #2d2150 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .olympiads-suggest-item {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--text-primary);
@@ -3840,11 +3896,15 @@ body {
 }
 
 .olympiads-suggest-item:hover {
-  background: var(--oly-hover);
+  background: #eff6ff !important;
   color: var(--oly-active);
 }
 
-/* СЕТКА КАРТОЧЕК — 4 колонки на всю ширину */
+[data-theme="dark"] .olympiads-suggest-item:hover {
+  background: rgba(167, 139, 250, 0.15) !important;
+}
+
+/* СЕТКА КАРТОЧЕК */
 .olympiads-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3855,9 +3915,10 @@ body {
   grid-column: 1 / -1;
 }
 
+/* КАРТОЧКА ОЛИМПИАДЫ — БЕЛАЯ, НЕПРОЗРАЧНАЯ */
 .olympiad-card {
-  background: var(--oly-card);
-  border: 1px solid var(--oly-card-border);
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 18px;
   padding: 24px;
   min-height: 420px;
@@ -3866,13 +3927,25 @@ body {
   gap: 12px;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="dark"] .olympiad-card {
+  background: #2d2150 !important;
+  border-color: rgba(167, 139, 250, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
 .olympiad-card:hover {
   transform: translateY(-5px);
-  border-color: var(--oly-active);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+  border-color: var(--oly-active) !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-theme="dark"] .olympiad-card:hover {
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
 }
 
 .olympiad-card-top {
@@ -3889,9 +3962,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--oly-field);
-  border: 1px solid var(--oly-field-border);
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 50%;
+}
+
+[data-theme="dark"] .olympiad-icon {
+  background: #1a1233 !important;
+  border-color: rgba(167, 139, 250, 0.3) !important;
 }
 
 .olympiad-title {
@@ -3911,9 +3989,9 @@ body {
 .olympiad-status {
   display: inline-block;
   width: fit-content;
-  background: rgba(16, 185, 129, 0.1);
-  color: #0f9d6e;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+  border: 1px solid #a7f3d0 !important;
   padding: 4px 12px;
   border-radius: 100px;
   font-size: 0.78rem;
@@ -3921,7 +3999,9 @@ body {
 }
 
 [data-theme="dark"] .olympiad-status {
-  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
 }
 
 .olympiad-chips {
@@ -3931,25 +4011,30 @@ body {
 }
 
 .olympiad-chip {
-  background: var(--oly-field);
-  border: 1px dashed var(--oly-field-border);
+  background: #f1f5f9 !important;
+  border: 1px dashed #cbd5e1 !important;
   color: var(--text-secondary);
   padding: 4px 12px;
   border-radius: 100px;
   font-size: 0.8rem;
 }
 
+[data-theme="dark"] .olympiad-chip {
+  background: #1a1233 !important;
+  border-color: rgba(167, 139, 250, 0.3) !important;
+}
+
 .olympiad-chip-level {
-  color: var(--oly-active);
+  color: var(--oly-active) !important;
   font-weight: 700;
 }
 
 .olympiad-chip-more {
-  color: var(--oly-label);
+  color: var(--oly-label) !important;
 }
 
 .olympiad-next {
-  border-top: 1px solid var(--oly-field-border);
+  border-top: 1px solid #e2e8f0 !important;
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -3957,11 +4042,19 @@ body {
   margin-top: auto;
 }
 
+[data-theme="dark"] .olympiad-next {
+  border-top-color: rgba(167, 139, 250, 0.2) !important;
+}
+
 .olympiad-next-label {
   font-size: 0.72rem;
-  color: var(--oly-label);
+  color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+[data-theme="dark"] .olympiad-next-label {
+  color: rgba(243, 232, 255, 0.5);
 }
 
 .olympiad-next-value {
@@ -3975,8 +4068,12 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  border-top: 1px solid var(--oly-field-border);
+  border-top: 1px solid #e2e8f0 !important;
   padding-top: 12px;
+}
+
+[data-theme="dark"] .olympiad-footer {
+  border-top-color: rgba(167, 139, 250, 0.2) !important;
 }
 
 .olympiad-footer-stat {
@@ -3995,24 +4092,36 @@ body {
 
 .olympiad-footer-label {
   font-size: 0.7rem;
-  color: var(--oly-label);
+  color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .olympiad-footer-label {
+  color: rgba(243, 232, 255, 0.5);
 }
 
 .olympiad-footer-divider {
   width: 1px;
   align-self: stretch;
-  background: var(--oly-field-border);
+  background: #e2e8f0;
+}
+
+[data-theme="dark"] .olympiad-footer-divider {
+  background: rgba(167, 139, 250, 0.2);
 }
 
 .olympiad-checked {
   font-size: 0.78rem;
-  color: var(--oly-label);
+  color: #94a3b8;
   text-align: left;
 }
 
-/* Адаптив */
+[data-theme="dark"] .olympiad-checked {
+  color: rgba(243, 232, 255, 0.5);
+}
+
+/* АДАПТИВ */
 @media (max-width: 1500px) {
   .olympiads-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4035,93 +4144,11 @@ body {
   .olympiads-page {
     padding: 24px 16px 40px;
   }
+  .olympiads-filters {
+    padding: 24px 20px;
+  }
   .olympiads-search-btn {
     width: 100%;
     margin-left: 0;
   }
 }
-/* ============ БОЛЕЕ ВЫСОКИЕ ПОЛЯ ФИЛЬТРОВ ============ */
-.olympiads-input,
-.oly-select-btn,
-.olympiads-checkbox {
-  padding-top: 18px;
-  padding-bottom: 18px;
-}
-
-
-
-.olympiads-filters-row {
-  gap: 18px;
-}
-/* ============ ПОЛНАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
-.olympiads-filters,
-.olympiads-input,
-.oly-select-btn,
-.oly-select-dropdown,
-.olympiads-checkbox,
-.olympiads-suggest {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-
-.olympiads-input,
-.oly-select-btn,
-.oly-select-dropdown,
-.olympiads-checkbox,
-.olympiads-suggest {
-  background: #ffffff !important;
-}
-
-
-[data-theme="dark"] .olympiads-input,
-[data-theme="dark"] .oly-select-btn,
-[data-theme="dark"] .oly-select-dropdown,
-[data-theme="dark"] .olympiads-checkbox,
-[data-theme="dark"] .olympiads-suggest {
-  background: #2a1f4d !important;
-}
-/* ============ ГАРАНТИРОВАННАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
-.olympiads-filters,
-.olympiads-input,
-.oly-select-btn,
-.oly-select-dropdown,
-.olympiads-checkbox,
-.olympiads-suggest,
-.olympiad-card,
-.olympiads-count-badge {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-/* ============ ГАРАНТИРОВАННАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
-.olympiads-filters,
-.olympiads-input,
-.oly-select-btn,
-.oly-select-dropdown,
-.olympiads-checkbox,
-.olympiads-suggest,
-.olympiad-card,
-.olympiads-count-badge {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.olympiads-filters { background-color: #f6f9fe !important; }
-
-.olympiads-input,
-.oly-select-btn,
-.oly-select-dropdown,
-.olympiads-checkbox,
-.olympiads-suggest,
-.olympiad-card,
-.olympiads-count-badge { background-color: #ffffff !important; }
-
-[data-theme="dark"] .olympiads-filters { background-color: #1e1639 !important; }
-
-[data-theme="dark"] .olympiads-input,
-[data-theme="dark"] .oly-select-btn,
-[data-theme="dark"] .oly-select-dropdown,
-[data-theme="dark"] .olympiads-checkbox,
-[data-theme="dark"] .olympiads-suggest,
-[data-theme="dark"] .olympiad-card,
-[data-theme="dark"] .olympiads-count-badge { background-color: #241a47 !important; }
