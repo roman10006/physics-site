@@ -4304,3 +4304,52 @@ body {
   font-size: 0.8rem !important;
   margin-bottom: 10px !important;
 }
+/* ============================================
+   КРУПНЫЙ ТЕКСТ: подзаголовок, крошки, поля выбора
+   ============================================ */
+
+/* Подзаголовок «Перечень 2026/27: ...» — крупнее */
+.olympiads-subtitle {
+  font-size: 1.2rem !important;
+  line-height: 1.6 !important;
+}
+
+/* Хлебные крошки «Главная / Олимпиады» — крупнее */
+.olympiads-breadcrumbs {
+  font-size: 1.05rem !important;
+}
+
+/* Поля выбора (Все предметы, Все уровни, 1–11 и т.д.) — крупнее и жирнее */
+.olympiads-input,
+.oly-select-btn {
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  padding: 18px 22px !important;
+  min-height: 62px !important;
+}
+
+/* Подсказка внутри поля «Название» остаётся обычной */
+.olympiads-input::placeholder {
+  font-weight: 400 !important;
+}
+
+/* Пункты внутри выпадающих списков — крупнее */
+.oly-select-option {
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  padding: 13px 16px !important;
+}
+
+/* Чекбоксы — в один размер с полями */
+.olympiads-checkbox {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  padding: 18px 22px !important;
+  min-height: 62px !important;
+}
+
+/* Кнопки «Найти» и «Сбросить» — той же высоты */
+.olympiads-search-btn,
+.olympiads-reset-btn {
+  min-height: 62px !important;
+}

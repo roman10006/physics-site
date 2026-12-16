@@ -74,7 +74,7 @@ export const OlympiadsPage = () => {
   const [level, setLevel] = useState('all')
   const [grade, setGrade] = useState('all')
   const [season, setSeason] = useState('2026/27')
-  const [format, setFormat] = useState('all')
+  const [stage, setStage] = useState('all')
   const [sortBy, setSortBy] = useState('date')
   const [onlyRegOpen, setOnlyRegOpen] = useState(false)
   const [onlyFuture, setOnlyFuture] = useState(false)
@@ -106,12 +106,24 @@ export const OlympiadsPage = () => {
     { value: '2026/27', label: '2026/27' },
     ...seasons.filter(s => s !== '2026/27').map(s => ({ value: s, label: s })),
   ]
-  const formatOptions: SelectOption[] = [
+  const stageOptions: SelectOption[] = [
     { value: 'all', label: 'Все' },
-    { value: 'Очно', label: 'Очно' },
-    { value: 'Онлайн', label: 'Онлайн' },
-    { value: 'Гибрид', label: 'Гибрид' },
+    { value: 'Отборочный', label: 'Отборочный' },
+    { value: 'Финальный', label: 'Финал' },
   ]
+
+  // Проверяет, есть ли у олимпиады выбранный этап (по расписанию и ближайшему действию)
+  const stageMatches = (o: typeof olympiadsData[number], stageValue: string) => {
+    if (stageValue === 'all') return true
+    const hay = [
+      o.nextAction,
+      ...(o.schedule || []).map(s => s.stage),
+    ].join(' ').toLowerCase()
+    if (stageValue === 'Отборочный') {
+      return hay.includes('отбороч') || hay.includes('школьный') || hay.includes('муниципальн') || hay.includes('региональн')
+    }
+    return hay.includes('финал') || hay.includes('заключительн')
+  }
   const sortOptions: SelectOption[] = [
     { value: 'date', label: 'По ближайшей дате' },
     { value: 'name', label: 'По названию' },
@@ -130,7 +142,7 @@ export const OlympiadsPage = () => {
     setLevel('all')
     setGrade('all')
     setSeason('2026/27')
-    setFormat('all')
+    setStage('all')
     setSortBy('date')
     setOnlyRegOpen(false)
     setOnlyFuture(false)
@@ -147,7 +159,7 @@ export const OlympiadsPage = () => {
         if (g < o.gradesMin || g > o.gradesMax) return false
       }
       if (season !== 'all' && o.season !== season) return false
-      if (format !== 'all' && o.format !== format) return false
+      if (!stageMatches(o, stage)) return false
       if (onlyRegOpen && !o.registrationOpen) return false
       if (onlyFuture && !o.hasFutureEvents) return false
       if (onlyRsoSh && !o.rsoSh) return false
@@ -258,8 +270,8 @@ export const OlympiadsPage = () => {
 
         <div className="olympiads-filters-row">
           <div className="olympiads-filter">
-            <label>Формат</label>
-            <CustomSelect value={format} onChange={setFormat} options={formatOptions} />
+            <label>Этап</label>
+            <CustomSelect value={stage} onChange={setStage} options={stageOptions} />
           </div>
 
           <div className="olympiads-filter">
