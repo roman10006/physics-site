@@ -3488,32 +3488,7 @@ body {
   }
 }
 
-/* ============================================
-   ОЛИМПИАДЫ v3 — ЦВЕТА И ФОРМЫ КАК НА ОРИГИНАЛЕ
-   ============================================ */
-[data-theme="light"] {
-  --oly-panel: #f6f9fe;
-  --oly-field: #ffffff;
-  --oly-field-border: #e4eaf3;
-  --oly-label: #94a3b8;
-  --oly-hover: #eef4ff;
-  --oly-active: #2f7bf6;
-  --oly-btn: #2f7bf6;
-  --oly-card: #ffffff;
-  --oly-card-border: #e9eef6;
-}
 
-[data-theme="dark"] {
-  --oly-panel: #1e1639;
-  --oly-field: #2a1f4d;
-  --oly-field-border: rgba(167, 139, 250, 0.28);
-  --oly-label: rgba(243, 232, 255, 0.5);
-  --oly-hover: rgba(167, 139, 250, 0.16);
-  --oly-active: #c4b5fd;
-  --oly-btn: #8b5cf6;
-  --oly-card: #241a47;
-  --oly-card-border: rgba(167, 139, 250, 0.2);
-}
 
 /* Страница на всю ширину */
 .olympiads-page {
