@@ -4075,3 +4075,39 @@ body {
 .olympiads-filters-row {
   gap: 18px;
 }
+/* ============ ПОЛНАЯ НЕПРОЗРАЧНОСТЬ ФИЛЬТРОВ ============ */
+.olympiads-filters,
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Светлая тема: плотные цвета */
+.olympiads-filters {
+  background: #f6f9fe !important;
+}
+
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest {
+  background: #ffffff !important;
+}
+
+/* Тёмная тема: плотные цвета */
+[data-theme="dark"] .olympiads-filters {
+  background: #1e1639 !important;
+}
+
+[data-theme="dark"] .olympiads-input,
+[data-theme="dark"] .oly-select-btn,
+[data-theme="dark"] .oly-select-dropdown,
+[data-theme="dark"] .olympiads-checkbox,
+[data-theme="dark"] .olympiads-suggest {
+  background: #2a1f4d !important;
+}
