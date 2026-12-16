@@ -8,6 +8,9 @@ import { Modal } from './components/Modal'
 import { CookieBanner } from './components/CookieBanner'
 import { ParticleWaves } from './components/ParticleWaves'
 
+import { OlympiadsCalendarPage } from './pages/OlympiadsCalendarPage'
+import { OlympiadsNowPage } from './pages/OlympiadsNowPage'
+
 import { HomePage } from './pages/HomePage'
 import { NewsDispatcher } from './pages/NewsDispatcher'
 import { MaterialsPage } from './pages/MaterialsPage'
@@ -137,6 +140,8 @@ const AppContent = () => {
         <Route path="/news/:param" element={<NewsDispatcher openModal={openModal} />} />
         <Route path="/materials" element={<MaterialsPage openModal={openModal} />} />
         <Route path="/olympiads" element={<OlympiadsPage />} />
+        <Route path="/olympiads/calendar" element={<OlympiadsCalendarPage />} />
+        <Route path="/olympiads/now" element={<OlympiadsNowPage />} />
         <Route path="/olympiads/:id" element={<OlympiadDetailPage />} />
         <Route path="/services" element={<ServicesPage openModal={openModal} />} />
         <Route path="/contacts" element={<ContactsPage />} />

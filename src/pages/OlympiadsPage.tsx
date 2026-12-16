@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { olympiadsData, olympiadPlural, subjectIcons, getNextDate } from '../data/olympiadsData'
-import { formatDate } from '../utils/formatDate'
 
 interface SelectOption {
   value: string
@@ -80,7 +79,6 @@ export const OlympiadsPage = () => {
   const [onlyFuture, setOnlyFuture] = useState(false)
   const [onlyRsoSh, setOnlyRsoSh] = useState(false)
   const [showSuggest, setShowSuggest] = useState(false)
-  const [calendarOpen, setCalendarOpen] = useState(false)
 
   useEffect(() => { document.title = 'Олимпиады школьников — Физикум' }, [])
 
@@ -178,9 +176,6 @@ export const OlympiadsPage = () => {
       return a.title.localeCompare(b.title, 'ru')
     })
 
-  const calendarDates = olympiadsData
-    .flatMap(o => (o.keyDates || []).map(d => ({ ...d, title: o.title })))
-    .sort((a, b) => a.date.localeCompare(b.date))
 
   const scrollToResults = () => {
     document.getElementById('olympiads-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -208,9 +203,8 @@ export const OlympiadsPage = () => {
             <strong>{filtered.length}</strong>
             <span>{olympiadPlural(filtered.length)}</span>
           </div>
-          <button className="btn btn-primary" onClick={() => setCalendarOpen(true)}>
-            📅 Календарь
-          </button>
+          <Link to="/olympiads/now" className="btn btn-primary btn-olympiads-action">⏳ Сейчас</Link>
+          <Link to="/olympiads/calendar" className="btn btn-primary btn-olympiads-action">📅 Календарь</Link>
         </div>
       </div>
 
@@ -355,34 +349,6 @@ export const OlympiadsPage = () => {
           ))
         )}
       </div>
-
-      {/* МОДАЛКА КАЛЕНДАРЯ */}
-      {calendarOpen && (
-        <div className="modal-overlay" onClick={() => setCalendarOpen(false)}>
-          <div className="modal-content olympiads-calendar-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setCalendarOpen(false)}>✕</button>
-            <div className="modal-emoji">📅</div>
-            <h2 className="modal-title">Календарь олимпиад</h2>
-            <p className="modal-subtext">Ближайшие ключевые даты из базы олимпиад</p>
-            <div className="calendar-list">
-              {calendarDates.length === 0 ? (
-                <p className="calendar-empty">Пока нет дат — база олимпиад пополняется!</p>
-              ) : (
-                calendarDates.map((d, i) => (
-                  <div key={i} className="calendar-item">
-                    <span className="calendar-date">{formatDate(d.date)}</span>
-                    <div>
-                      <div className="calendar-label">{d.label}</div>
-                      <div className="calendar-title">{d.title}</div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-            <button className="btn btn-primary btn-large" onClick={() => setCalendarOpen(false)}>Понятно!</button>
-          </div>
-        </div>
-      )}
     </main>
   )
 }

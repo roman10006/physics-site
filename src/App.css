@@ -4353,3 +4353,357 @@ body {
 .olympiads-reset-btn {
   min-height: 62px !important;
 }
+/* ============================================
+   КНОПКИ «СЕЙЧАС» И «КАЛЕНДАРЬ» — КРУПНЕЕ
+   ============================================ */
+.btn-olympiads-action {
+  padding: 16px 30px !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  border-radius: 14px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+/* ============================================
+   СТРАНИЦА КАЛЕНДАРЯ
+   ============================================ */
+.ocal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.ocal-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ocal-month-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ocal-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--oly-card-border);
+  background: var(--oly-field);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.ocal-arrow:hover {
+  border-color: var(--oly-active);
+  color: var(--oly-active);
+}
+
+.ocal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--oly-card);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.ocal-weekday {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--oly-label);
+  background: var(--oly-field);
+}
+
+.ocal-cell {
+  min-height: 118px;
+  padding: 8px;
+  border-top: 1px solid var(--oly-card-border);
+  border-left: 1px solid var(--oly-card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ocal-cell:nth-child(7n + 8) {
+  border-left: none;
+}
+
+.ocal-cell:hover {
+  background: var(--oly-hover);
+}
+
+.ocal-cell-out {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ocal-cell-out:hover {
+  background: transparent;
+}
+
+.ocal-day {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-radius: 50%;
+}
+
+.ocal-cell-today .ocal-day {
+  background: var(--oly-btn);
+  color: #ffffff;
+}
+
+.ocal-cell-selected {
+  box-shadow: inset 0 0 0 2px var(--oly-btn);
+}
+
+.ocal-chip {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  text-align: left;
+}
+
+.ocal-chip em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.ocal-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.ocal-chip-qual { background: #eef4ff; color: #1d4ed8; }
+.ocal-chip-reg { background: #ecfdf5; color: #047857; }
+.ocal-chip-final { background: #fffbeb; color: #b45309; }
+.ocal-chip-deadline { background: #fef2f2; color: #b91c1c; }
+.ocal-chip-results { background: #f5f3ff; color: #6d28d9; }
+
+[data-theme="dark"] .ocal-chip-qual { background: rgba(47, 123, 246, 0.18); color: #93c5fd; }
+[data-theme="dark"] .ocal-chip-reg { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+[data-theme="dark"] .ocal-chip-final { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+[data-theme="dark"] .ocal-chip-deadline { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+[data-theme="dark"] .ocal-chip-results { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+
+.ocal-more {
+  font-size: 0.7rem;
+  color: var(--oly-label);
+  font-weight: 600;
+}
+
+.ocal-side {
+  background: var(--oly-card);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 320px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.ocal-side-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.ocal-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ocal-side-empty {
+  color: var(--oly-label);
+  font-size: 0.95rem;
+}
+
+.ocal-side-placeholder {
+  text-align: center;
+  padding: 40px 12px;
+  color: var(--text-secondary);
+}
+
+.ocal-side-icon {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.ocal-side-placeholder h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.ocal-side-placeholder p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   СТРАНИЦА «СЕЙЧАС»
+   ============================================ */
+.onow-title {
+  margin-bottom: 40px;
+}
+
+.onow-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--oly-card);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 24px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .onow-card {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.onow-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.onow-icon {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-field-border);
+  border-radius: 20px;
+}
+
+.onow-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.onow-live {
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+[data-theme="dark"] .onow-live {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.onow-name {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.onow-next {
+  border-top: 1px solid var(--oly-field-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onow-next-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.onow-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.onow-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--oly-field-border);
+  padding-top: 18px;
+}
+
+.onow-dots {
+  display: flex;
+  gap: 6px;
+}
+
+/* Адаптив */
+@media (max-width: 1100px) {
+  .ocal-layout {
+    grid-template-columns: 1fr;
+  }
+  .ocal-side {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .ocal-cell {
+    min-height: 84px;
+    padding: 6px;
+  }
+  .ocal-chip {
+    font-size: 0.62rem;
+    padding: 4px 6px;
+  }
+  .onow-card {
+    padding: 28px 22px;
+  }
+}
