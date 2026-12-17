@@ -23,7 +23,6 @@ import { AboutPage } from './pages/AboutPage'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
 import { TermsPage } from './pages/TermsPage'
 import { ConsentPage } from './pages/ConsentPage'
-
 const AppContent = () => {
   const navigate = useNavigate()
   const location = useLocation()
