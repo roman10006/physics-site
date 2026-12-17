@@ -4724,3 +4724,43 @@ body {
     padding: 28px 22px;
   }
 }
+/* ============================================
+   УВЕЛИЧЕННЫЕ СКРУГЛЕНИЯ И ВЫСОТА КАРТОЧЕК
+   ============================================ */
+
+/* Панель фильтров — более скруглённая */
+.olympiads-filters {
+  border-radius: 32px !important;
+}
+
+/* Поля внутри фильтров — тоже сильнее скруглены */
+.olympiads-input,
+.oly-select-btn,
+.oly-select-dropdown,
+.olympiads-checkbox,
+.olympiads-suggest {
+  border-radius: 16px !important;
+}
+
+/* Карточки олимпиад — скругление + высота больше на 15% */
+.olympiad-card {
+  border-radius: 24px !important;
+  min-height: 485px !important; /* было 420px → +15% */
+}
+
+/* Кнопки «Сейчас» / «Календарь» и «Найти» — тоже скруглённее */
+.btn-olympiads-action,
+.olympiads-search-btn {
+  border-radius: 16px !important;
+}
+
+/* Чипы внутри карточек — аккуратное скругление */
+.olympiad-chip,
+.olympiad-status {
+  border-radius: 100px !important;
+}
+
+/* Бейдж счётчика в шапке — более «пухлый» */
+.olympiads-count-badge {
+  border-radius: 100px !important;
+}
