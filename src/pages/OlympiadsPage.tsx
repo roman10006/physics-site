@@ -306,7 +306,17 @@ export const OlympiadsPage = () => {
           filtered.map(o => (
             <article key={o.id} className="olympiad-card" onClick={() => navigate(`/olympiads/${o.id}`)}>
               <div className="olympiad-card-top">
-                <div className="olympiad-icon">{subjectIcons[o.subjects[0]] || '🏆'}</div>
+                <div className="olympiad-icon">
+                  {o.image ? (
+                    <img
+                      src={o.image}
+                      alt={o.title}
+                      onError={(e) => { e.currentTarget.style.display = 'none' }}
+                    />
+                  ) : (
+                    subjectIcons[o.subjects[0]] || '🏆'
+                  )}
+                </div>
                 <h3 className="olympiad-title">{o.title}</h3>
               </div>
 
@@ -316,36 +326,33 @@ export const OlympiadsPage = () => {
 
               <div className="olympiad-chips">
                 {o.subjects.slice(0, 3).map(s => (
-                  <span key={s} className="olympiad-chip">
-                    {s}
-                    {o.level !== 'Отсутствует' && (
-                      <span className="olympiad-chip-level"> · Уровень {o.level}</span>
-                    )}
-                  </span>
+                  <span key={s} className="olympiad-chip">{s}</span>
                 ))}
                 {o.subjects.length > 3 && (
                   <span className="olympiad-chip olympiad-chip-more">+{o.subjects.length - 3}</span>
                 )}
               </div>
 
-              <div className="olympiad-next">
-                <span className="olympiad-next-label">Ближайшее действие</span>
-                <span className="olympiad-next-value">{o.nextAction}</span>
-              </div>
-
-              <div className="olympiad-footer">
-                <div className="olympiad-footer-stat">
-                  <span className="olympiad-footer-value">{o.universities ?? '—'}</span>
-                  <span className="olympiad-footer-label">вузов с льготами</span>
+              <div className="olympiad-bottom">
+                <div className="olympiad-next">
+                  <span className="olympiad-next-label">Ближайшее действие</span>
+                  <span className="olympiad-next-value">{o.nextAction}</span>
                 </div>
-                <div className="olympiad-footer-divider" />
-                <div className="olympiad-footer-stat">
-                  <span className="olympiad-footer-value">{o.gradesMin}–{o.gradesMax}</span>
-                  <span className="olympiad-footer-label">классы</span>
+
+                <div className="olympiad-footer">
+                  <div className="olympiad-footer-stat">
+                    <span className="olympiad-footer-value">
+                      {o.level === 'Отсутствует' ? '—' : o.level}
+                    </span>
+                    <span className="olympiad-footer-label">уровень олимпиады</span>
+                  </div>
+                  <div className="olympiad-footer-divider" />
+                  <div className="olympiad-footer-stat">
+                    <span className="olympiad-footer-value">{o.gradesMin}–{o.gradesMax}</span>
+                    <span className="olympiad-footer-label">классы</span>
+                  </div>
                 </div>
               </div>
-
-              <div className="olympiad-checked">Проверено {o.checked}</div>
             </article>
           ))
         )}

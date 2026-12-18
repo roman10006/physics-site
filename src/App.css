@@ -4825,3 +4825,83 @@ body {
     font-size: 0.92rem;
   }
 }
+/* ============================================
+   КАРТОЧКИ ОЛИМПИАД v4: фото, серо-голубая зона, крупный текст
+   ============================================ */
+
+/* Кружок-иконка → круглое фото, крупнее */
+.olympiad-icon {
+  width: 56px !important;
+  height: 56px !important;
+  font-size: 1.9rem !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.olympiad-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Весь текст и элементы в карточках — крупнее */
+.olympiad-title {
+  font-size: 1.2rem !important;
+}
+
+.olympiad-status {
+  font-size: 0.88rem !important;
+  padding: 5px 14px !important;
+}
+
+.olympiad-chip {
+  font-size: 0.9rem !important;
+  padding: 6px 14px !important;
+}
+
+.olympiad-next-label {
+  font-size: 0.8rem !important;
+}
+
+.olympiad-next-value {
+  font-size: 1.05rem !important;
+}
+
+.olympiad-footer-value {
+  font-size: 1.5rem !important;
+}
+
+.olympiad-footer-label {
+  font-size: 0.8rem !important;
+}
+
+/* Серо-голубая зона внизу карточки (ближайшее действие + статистика) */
+.olympiad-bottom {
+  margin: auto -24px -24px;
+  padding: 18px 24px 20px;
+  background: #f4f7fc;
+  border-top: 1px solid var(--oly-field-border);
+  border-radius: 0 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-theme="dark"] .olympiad-bottom {
+  background: rgba(167, 139, 250, 0.08);
+}
+
+/* Убираем старую линию у «Ближайшего действия» — линия теперь у зоны */
+.olympiad-next {
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.olympiad-footer {
+  border-top: 1px solid var(--oly-field-border) !important;
+  padding-top: 14px !important;
+  margin-top: 0 !important;
+}
