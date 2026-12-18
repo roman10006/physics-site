@@ -19,7 +19,11 @@ const CustomSelect = ({ value, onChange, options }: { value: string; onChange: (
     <div className="oly-select" ref={ref}>
       <button type="button" className={`oly-select-btn ${open ? 'oly-select-btn-open' : ''}`} onClick={() => setOpen(!open)}>
         <span>{current ? current.label : ''}</span>
-        <span className={`oly-select-arrow ${open ? 'oly-select-arrow-open' : ''}`}>⌄</span>
+        <span className={`oly-select-arrow ${open ? 'oly-select-arrow-open' : ''}`}>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1.5L7 7.5L13 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </button>
       {open && (
         <div className="oly-select-dropdown">

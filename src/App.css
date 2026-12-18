@@ -4905,3 +4905,23 @@ body {
   padding-top: 14px !important;
   margin-top: 0 !important;
 }
+/* Ровная заметная стрелка у списков */
+.oly-select-arrow {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+[data-theme="dark"] .oly-select-arrow {
+  color: rgba(243, 232, 255, 0.6);
+}
+
+.oly-select-arrow svg {
+  display: block;
+}
+.olympiads-suggest-item {
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  padding: 14px 18px !important;
+}

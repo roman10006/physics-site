@@ -41,7 +41,11 @@ const CustomSelect = ({
         onClick={() => setOpen(!open)}
       >
         <span>{current ? current.label : ''}</span>
-        <span className={`oly-select-arrow ${open ? 'oly-select-arrow-open' : ''}`}>⌄</span>
+        <span className={`oly-select-arrow ${open ? 'oly-select-arrow-open' : ''}`}>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1.5L7 7.5L13 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </button>
       {open && (
         <div className="oly-select-dropdown">
@@ -63,7 +67,8 @@ const CustomSelect = ({
     </div>
   )
 }
-
+const levelNumber = (level: string) =>
+  level === 'I' ? '1' : level === 'II' ? '2' : level === 'III' ? '3' : level
 /* ============================================
    СТРАНИЦА КАТАЛОГА ОЛИМПИАД
    ============================================ */
@@ -93,9 +98,9 @@ export const OlympiadsPage = () => {
   ]
   const levelOptions: SelectOption[] = [
     { value: 'all', label: 'Все уровни' },
-    { value: 'I', label: '1' },
-    { value: 'II', label: '2' },
-    { value: 'III', label: '3' },
+    { value: '1', label: '1' },
+    { value: '2', label: '2' },
+    { value: '3', label: '3' },
   ]
   const gradeOptions: SelectOption[] = [
     { value: 'all', label: '1–11' },
@@ -342,7 +347,7 @@ export const OlympiadsPage = () => {
                 <div className="olympiad-footer">
                   <div className="olympiad-footer-stat">
                     <span className="olympiad-footer-value">
-                      {o.level === 'Отсутствует' ? '—' : o.level}
+                      {o.level === 'Отсутствует' ? '—' : levelNumber(o.level)}
                     </span>
                     <span className="olympiad-footer-label">уровень олимпиады</span>
                   </div>
