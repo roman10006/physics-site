@@ -4764,3 +4764,64 @@ body {
 .olympiads-count-badge {
   border-radius: 100px !important;
 }
+/* ============================================
+   ПАНЕЛЬ ВКЛАДОК: ВСЕ ОЛИМПИАДЫ / СЕЙЧАС / КАЛЕНДАРЬ
+   ============================================ */
+.oly-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--oly-field);
+  border: 1px solid var(--oly-card-border);
+  border-radius: 100px;
+  padding: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 32px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  overflow-x: auto;
+}
+
+.oly-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.oly-tab:hover {
+  background: var(--oly-hover);
+  color: var(--oly-active);
+}
+
+.oly-tab-active,
+.oly-tab-active:hover {
+  background: var(--oly-btn);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(47, 123, 246, 0.35);
+}
+
+.oly-tab-icon {
+  font-size: 1.1rem;
+}
+
+/* Мобильная версия: три вкладки на всю ширину */
+@media (max-width: 680px) {
+  .oly-tabs {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 18px;
+  }
+  .oly-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 10px;
+    font-size: 0.92rem;
+  }
+}

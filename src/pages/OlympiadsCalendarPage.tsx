@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { olympiadsData } from '../data/olympiadsData'
-
+import { OlympiadsTabs } from '../components/OlympiadsTabs'   // ← НОВАЯ СТРОКА
 interface SelectOption { value: string; label: string }
 
 const CustomSelect = ({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: SelectOption[] }) => {
@@ -134,6 +134,8 @@ export const OlympiadsCalendarPage = () => {
         <span>/</span>
         <span>Календарь</span>
       </div>
+
+      <OlympiadsTabs />          {/* ← НОВАЯ СТРОКА */}
 
       <div className="olympiads-header">
         <div>

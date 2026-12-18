@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { olympiadsData, subjectIcons } from '../data/olympiadsData'
-
+import { OlympiadsTabs } from '../components/OlympiadsTabs'   // ← НОВАЯ СТРОКА
 export const OlympiadsNowPage = () => {
   // «Сейчас идут» = открыта регистрация или есть будущие события
   const running = olympiadsData.filter(o => o.registrationOpen || o.hasFutureEvents)
@@ -26,6 +26,8 @@ export const OlympiadsNowPage = () => {
         <span>/</span>
         <span>Сейчас</span>
       </div>
+
+      <OlympiadsTabs />          {/* ← НОВАЯ СТРОКА */}
 
       <h1 className="page-title onow-title">Вот олимпиады, которые сейчас идут:</h1>
 

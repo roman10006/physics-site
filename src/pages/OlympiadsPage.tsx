@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { olympiadsData, olympiadPlural, subjectIcons, getNextDate } from '../data/olympiadsData'
+import { OlympiadsTabs } from '../components/OlympiadsTabs'
 
 interface SelectOption {
   value: string
@@ -190,11 +191,13 @@ export const OlympiadsPage = () => {
         <span>Олимпиады</span>
       </div>
 
+      <OlympiadsTabs />          {/* ← НОВАЯ СТРОКА */}
+
       <div className="olympiads-header">
         <div>
           <h1 className="olympiads-title">Олимпиады школьников</h1>
           <p className="olympiads-subtitle">
-            Перечень 2026/27: профили и уровни выбранного сезона. Прошлые годы доступны в фильтре «Сезон».
+            Перечень 2026/27: профили и уровни олимпиад школьников.
           </p>
         </div>
         <div className="olympiads-header-right">
@@ -203,8 +206,6 @@ export const OlympiadsPage = () => {
             <strong>{filtered.length}</strong>
             <span>{olympiadPlural(filtered.length)}</span>
           </div>
-          <Link to="/olympiads/now" className="btn btn-primary btn-olympiads-action">⏳ Сейчас</Link>
-          <Link to="/olympiads/calendar" className="btn btn-primary btn-olympiads-action">📅 Календарь</Link>
         </div>
       </div>
 
