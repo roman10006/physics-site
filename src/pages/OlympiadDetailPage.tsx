@@ -29,8 +29,6 @@ export const OlympiadDetailPage = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-const levelNumber = (level: string) =>
-level === 'I' ? '1' : level === 'II' ? '2' : level === 'III' ? '3' : level
   const calendarItems = olympiad.keyDates && olympiad.keyDates.length > 0
     ? olympiad.keyDates.map(d => ({ date: d.date, label: d.label }))
     : (olympiad.schedule || []).map(s => ({ date: '', label: `${s.stage} — ${s.dates}` }))

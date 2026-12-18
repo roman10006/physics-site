@@ -67,8 +67,6 @@ const CustomSelect = ({
     </div>
   )
 }
-const levelNumber = (level: string) =>
-  level === 'I' ? '1' : level === 'II' ? '2' : level === 'III' ? '3' : level
 /* ============================================
    СТРАНИЦА КАТАЛОГА ОЛИМПИАД
    ============================================ */
@@ -347,7 +345,7 @@ export const OlympiadsPage = () => {
                 <div className="olympiad-footer">
                   <div className="olympiad-footer-stat">
                     <span className="olympiad-footer-value">
-                      {o.level === 'Отсутствует' ? '—' : levelNumber(o.level)}
+                      {o.level === 'Отсутствует' ? '—' : o.level}
                     </span>
                     <span className="olympiad-footer-label">уровень олимпиады</span>
                   </div>
