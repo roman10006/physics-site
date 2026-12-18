@@ -123,31 +123,6 @@ export const OlympiadDetailPage = () => {
           </p>
         )}
       </section>
-      {calendarOpen && (
-        <div className="modal-overlay" onClick={() => setCalendarOpen(false)}>
-          <div className="modal-content olympiads-calendar-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setCalendarOpen(false)}></button>
-            <div className="modal-emoji">📅</div>
-            <h2 className="modal-title">Календарь олимпиады</h2>
-            <p className="modal-subtext">{olympiad.title}</p>
-            <div className="calendar-list">
-              {calendarItems.length === 0 ? (
-                <p className="calendar-empty">Пока нет дат — расписание ожидается!</p>
-              ) : (
-                calendarItems.map((d, i) => (
-                  <div key={i} className="calendar-item">
-                    {d.date && <span className="calendar-date">{formatDate(d.date)}</span>}
-                    <div>
-                      <div className="calendar-label">{d.label}</div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-            <button className="btn btn-primary btn-large" onClick={() => setCalendarOpen(false)}>Понятно!</button>
-          </div>
-        </div>
-      )}
     </main>
   )
 }
