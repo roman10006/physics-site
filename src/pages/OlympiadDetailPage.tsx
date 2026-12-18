@@ -1,13 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { olympiadsData, subjectIcons } from '../data/olympiadsData'
-import { formatDate } from '../utils/formatDate'
 
 export const OlympiadDetailPage = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const olympiad = olympiadsData.find(o => o.id === Number(id))
-  const [calendarOpen, setCalendarOpen] = useState(false)
   
   useEffect(() => {
     if (olympiad) document.title = `${olympiad.title} — Олимпиады — Физикум`
@@ -29,9 +27,6 @@ export const OlympiadDetailPage = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  const calendarItems = olympiad.keyDates && olympiad.keyDates.length > 0
-    ? olympiad.keyDates.map(d => ({ date: d.date, label: d.label }))
-    : (olympiad.schedule || []).map(s => ({ date: '', label: `${s.stage} — ${s.dates}` }))
   
   return (
     <main className="page olympiads-page">
@@ -50,7 +45,6 @@ export const OlympiadDetailPage = () => {
             <span className="olympiad-chip olympiad-chip-level">
               {olympiad.level === 'Отсутствует' ? 'Без уровня' : `Уровень ${olympiad.level}`}
             </span>
-            <span className="olympiad-chip">{olympiad.format}</span>
           </div>
           <h1 className="olympiad-detail-title">{olympiad.title}</h1>
           <div className="olympiad-chips">
@@ -63,7 +57,7 @@ export const OlympiadDetailPage = () => {
           </div>
           <div className="olympiad-detail-stats">
             <span><strong>{olympiad.subjects.length}</strong> предметов</span>
-            <span><strong>{olympiad.schedule?.length ?? 0}</strong> этапов</span>
+            <span><strong>{olympiad.schedule?.length ?? 0}</strong> этапа</span>
             <span><strong>{olympiad.universities ?? '—'}</strong> вузов с льготами</span>
           </div>
           <div className="olympiad-detail-actions">
@@ -72,7 +66,6 @@ export const OlympiadDetailPage = () => {
                 🌐 Официальный сайт
               </a>
             )}
-            <button className="btn btn-ghost" onClick={() => setCalendarOpen(true)}>📅 Календарь</button>
           </div>
         </div>
       </div>

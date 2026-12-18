@@ -4925,3 +4925,134 @@ body {
   font-weight: 500 !important;
   padding: 14px 18px !important;
 }
+/* ============================================
+   ДЕТАЛЬНАЯ СТРАНИЦА ОЛИМПИАДЫ v2 — КРУПНЕЕ, СКРУГЛЁННЕЕ
+   ============================================ */
+
+/* Герой-карточка: больше и круглее */
+.olympiad-detail-hero {
+  border-radius: 32px !important;
+  padding: 48px !important;
+  gap: 36px !important;
+  margin-bottom: 28px !important;
+}
+
+.olympiad-detail-photo {
+  width: 190px !important;
+  height: 190px !important;
+  border-radius: 24px !important;
+}
+
+.olympiad-detail-photo-emoji {
+  font-size: 5.5rem !important;
+}
+
+.olympiad-detail-content {
+  gap: 18px !important;
+}
+
+.olympiad-detail-title {
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 900 !important;
+}
+
+.olympiad-status {
+  font-size: 0.95rem !important;
+  padding: 6px 16px !important;
+}
+
+.olympiad-detail-stats span {
+  font-size: 1rem !important;
+  padding: 10px 18px !important;
+}
+
+.olympiad-detail-actions .btn {
+  padding: 16px 32px !important;
+  font-size: 1.05rem !important;
+  border-radius: 16px !important;
+}
+
+/* Навигация по разделам — на всю ширину, пункты по центру */
+.olympiad-sections-nav {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 20px !important;
+  padding: 8px !important;
+  margin-bottom: 28px !important;
+  justify-content: space-between !important;
+}
+
+.olympiad-sections-nav button {
+  flex: 1;
+  text-align: center;
+  padding: 14px 20px !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border-radius: 14px !important;
+}
+
+/* Секции — крупнее и круглее */
+.olympiad-section {
+  border-radius: 28px !important;
+  padding: 40px 44px !important;
+  margin-bottom: 24px !important;
+}
+
+.olympiad-section h2 {
+  font-size: 1.8rem !important;
+  font-weight: 900 !important;
+  margin-bottom: 20px !important;
+}
+
+.olympiad-section p {
+  font-size: 1.1rem !important;
+  line-height: 1.8 !important;
+}
+
+/* Чипы предметов крупнее */
+.olympiad-chips-big .olympiad-chip {
+  font-size: 1rem !important;
+  padding: 10px 20px !important;
+}
+
+/* Таблица расписания крупнее и круглее */
+.olympiad-schedule-table {
+  border-radius: 20px !important;
+}
+
+.olympiad-schedule-head,
+.olympiad-schedule-row {
+  padding: 18px 26px !important;
+  font-size: 1.05rem !important;
+}
+
+.olympiad-schedule-head {
+  font-size: 0.85rem !important;
+}
+
+/* Кнопка «Назад» крупнее */
+.olympiads-page .back-button {
+  padding: 14px 28px !important;
+  font-size: 1.05rem !important;
+  border-radius: 16px !important;
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+  .olympiad-detail-hero {
+    padding: 28px 22px !important;
+  }
+  .olympiad-detail-photo {
+    width: 100% !important;
+    height: 160px !important;
+  }
+  .olympiad-sections-nav {
+    flex-wrap: wrap;
+  }
+  .olympiad-sections-nav button {
+    flex: 1 1 45%;
+  }
+  .olympiad-section {
+    padding: 26px 22px !important;
+  }
+}

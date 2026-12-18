@@ -30,7 +30,7 @@ export const Footer = () => {
         </div>
         <div className="footer-bottom">
           <p>© 2026 Физикум. Все права защищены.</p>
-          <p className="footer-made">Сделано с ❤️ для любителей физики</p>
+          <p className="footer-made">Сделано для любителей физики</p>
         </div>
       </div>
     </footer>
