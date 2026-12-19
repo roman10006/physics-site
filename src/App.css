@@ -5056,3 +5056,52 @@ body {
     padding: 26px 22px !important;
   }
 }
+/* ============================================
+   HERO ОЛИМПИАДЫ: КНОПКА СПРАВА + ЧИПЫ И СТАТИСТИКА (ЧУТЬ КРУПНЕЕ)
+   ============================================ */
+
+/* Кнопки — отдельная колонка у правого края, по центру высоты карточки */
+.olympiad-detail-actions {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  align-self: center;
+  margin-left: auto;
+  margin-top: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Чипы предметов в шапке (экономика, математика...) */
+.olympiad-detail-hero .olympiad-chip {
+  font-size: 1rem !important;
+  padding: 9px 18px !important;
+}
+
+/* Статистика (5 предметов, 4 этапа, — вузов с льготами) */
+.olympiad-detail-stats span {
+  font-size: 1.02rem !important;
+  padding: 10px 20px !important;
+}
+
+.olympiad-detail-stats strong {
+  font-size: 1.15rem;
+}
+
+/* Расстояния между чипами и плашками */
+.olympiad-detail-hero .olympiad-chips {
+  gap: 9px !important;
+}
+
+.olympiad-detail-stats {
+  gap: 9px !important;
+}
+
+/* Мобильная версия: кнопки уходят под контент и встают в ряд */
+@media (max-width: 900px) {
+  .olympiad-detail-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-left: 0;
+    width: 100%;
+  }
+}

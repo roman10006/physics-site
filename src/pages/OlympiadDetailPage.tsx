@@ -57,16 +57,18 @@ export const OlympiadDetailPage = () => {
           </div>
           <div className="olympiad-detail-stats">
             <span><strong>{olympiad.subjects.length}</strong> предметов</span>
-            <span><strong>{olympiad.schedule?.length ?? 0}</strong> этапа</span>
+            <span><strong>{olympiad.schedule?.length ?? 0}</strong> этапов</span>
             <span><strong>{olympiad.universities ?? '—'}</strong> вузов с льготами</span>
           </div>
-          <div className="olympiad-detail-actions">
-            {olympiad.site && (
-              <a className="btn btn-primary" href={olympiad.site} target="_blank" rel="noopener noreferrer">
-                🌐 Официальный сайт
-              </a>
-            )}
-          </div>
+        </div>
+
+        {/* КНОПКИ СПРАВА, КАК НА ОРИГИНАЛЕ */}
+        <div className="olympiad-detail-actions">
+          {olympiad.site && (
+            <a className="btn btn-primary btn-olympiads-action" href={olympiad.site} target="_blank" rel="noopener noreferrer">
+              🌐 Официальный сайт
+            </a>
+          )}
         </div>
       </div>
       <div className="olympiad-sections-nav">
