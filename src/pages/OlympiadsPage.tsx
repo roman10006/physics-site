@@ -344,6 +344,13 @@ export const OlympiadsPage = () => {
 
 <div className="olympiad-footer">
   <div className="olympiad-footer-stat">
+    <span className="olympiad-footer-value">
+      {o.level === 'Отсутствует' ? '—' : o.level}
+    </span>
+    <span className="olympiad-footer-label">уровень олимпиады</span>
+  </div>
+  <div className="olympiad-footer-divider" />
+  <div className="olympiad-footer-stat">
     <span className="olympiad-footer-value">{o.gradesMin}–{o.gradesMax}</span>
     <span className="olympiad-footer-label">классы</span>
   </div>

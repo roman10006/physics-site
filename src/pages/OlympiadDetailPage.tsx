@@ -58,7 +58,6 @@ export const OlympiadDetailPage = () => {
           <div className="olympiad-detail-stats">
             <span><strong>{olympiad.subjects.length}</strong> предметов</span>
             <span><strong>{olympiad.schedule?.length ?? 0}</strong> этапов</span>
-            <span><strong>{olympiad.universities ?? '—'}</strong> вузов с льготами</span>
           </div>
         </div>
 
