@@ -5105,3 +5105,106 @@ body {
     width: 100%;
   }
 }
+/* ============================================
+   ДЕТАЛЬНАЯ СТРАНИЦА ОЛИМПИАДЫ — УВЕЛИЧЕННЫЕ РАЗДЕЛЫ
+   ============================================ */
+
+/* Секции — больше отступов и шрифта */
+.olympiad-section {
+  padding: 48px 52px !important;
+  border-radius: 28px !important;
+  margin-bottom: 28px !important;
+}
+
+.olympiad-section h2 {
+  font-size: 2rem !important;
+  font-weight: 900 !important;
+  margin-bottom: 24px !important;
+  letter-spacing: -0.02em;
+}
+
+.olympiad-section p {
+  font-size: 1.15rem !important;
+  line-height: 1.85 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Таблица расписания крупнее */
+.olympiad-schedule-table {
+  border-radius: 20px !important;
+}
+
+.olympiad-schedule-head,
+.olympiad-schedule-row {
+  padding: 22px 30px !important;
+  font-size: 1.1rem !important;
+}
+
+.olympiad-schedule-head {
+  font-size: 0.9rem !important;
+  letter-spacing: 0.08em;
+}
+
+.schedule-stage {
+  font-size: 1.1rem;
+}
+
+.schedule-dates {
+  font-size: 1.05rem;
+}
+
+.schedule-note {
+  font-size: 1rem;
+}
+
+/* Чипы предметов на детальной странице крупнее */
+.olympiad-chips-big {
+  gap: 10px !important;
+}
+
+.olympiad-chips-big .olympiad-chip {
+  font-size: 1.05rem !important;
+  padding: 12px 22px !important;
+}
+
+/* Места проведения — крупнее */
+.olympiad-section a.inline-link {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Мобильная версия — аккуратные отступы */
+@media (max-width: 768px) {
+  .olympiad-section {
+    padding: 28px 22px !important;
+  }
+  .olympiad-section h2 {
+    font-size: 1.5rem !important;
+  }
+  .olympiad-section p {
+    font-size: 1rem !important;
+  }
+  .olympiad-schedule-head,
+  .olympiad-schedule-row {
+    padding: 14px 16px !important;
+    font-size: 0.95rem !important;
+  }
+  .olympiad-chips-big .olympiad-chip {
+    font-size: 0.9rem !important;
+    padding: 8px 16px !important;
+  }
+}
+/* ============================================
+   УВЕЛИЧЕННЫЙ ТЕКСТ В РАЗДЕЛЕ "ОБ ОЛИМПИАДЕ"
+   ============================================ */
+.olympiad-section p {
+  font-size: 1.2rem !important;
+  line-height: 1.9 !important;
+  margin-bottom: 18px !important;
+}
+
+.olympiad-section h2 {
+  font-size: 2rem !important;
+  font-weight: 900 !important;
+  margin-bottom: 24px !important;
+}
